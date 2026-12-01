@@ -70,7 +70,7 @@
 
 ### 4.1 Topology
 ```
-[جهازك: Client]  --- HTTP (LAN) --->  [السيرفر: Ollama @ http://10.11.3.181:11434]
+[جهازك: Client]  --- HTTP (LAN) --->  [السيرفر: Ollama @ http://localhost:11434]
   - Python scripts                         - النماذج + GPU
   - بيانات SWR-Bench                       - مفيش مصادقة (LAN فقط، متفتحش للإنترنت)
   - repos المستنسخة + التحويلات

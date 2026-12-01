@@ -1,6 +1,6 @@
 # config.yaml — Main Experiment Configuration
 server:
-  url: "http://10.11.3.181:11434"
+  url: "http://localhost:11434"
   timeout_seconds: 180
   max_retries: 2
   retry_backoff_seconds: 3

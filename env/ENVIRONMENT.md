@@ -13,7 +13,7 @@
 - **Requirements Lockfile:** `env/requirements.lock`
 
 ## 2. Server Environment (Remote Ollama Host)
-- **Endpoint:** `http://10.11.3.181:11434`
+- **Endpoint:** `http://localhost:11434`
 - **Ollama Engine Version:** 0.40.4
 - **Network Mode:** LAN Private Subnet (No internet exposure, zero external token leak)
 
