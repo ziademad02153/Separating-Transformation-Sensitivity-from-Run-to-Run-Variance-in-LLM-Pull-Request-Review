@@ -1,3 +1,5 @@
+> **SUPERSEDED (2026-12-01).** The audit sample was drawn from the defective T1 (DEV-010); the two protocol files differ in their priority rules and thresholds ("majority" vs ">50%"). A redesigned audit is listed as not done in DEV-012. Nothing in the manuscript relies on it.
+
 # Manual Audit Protocol & Codebook (Blinded, Human-Coded)
 
 ## 1. Blinding & Sample

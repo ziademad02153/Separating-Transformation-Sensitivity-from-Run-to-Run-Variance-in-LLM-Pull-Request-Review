@@ -31,3 +31,10 @@ tables to 1e-9 before writing anything.
 | `oldT1_applied.csv` | Defective T1 for comparison | Supplementary |
 
 Not done: the blinded manual audit of reviewer issue reports (`results/manual_audit_*.csv` are uncoded and drawn before the T1 defect was found).
+
+## Notes added 2026-12-01
+- Tables without the `_T1p` suffix in `results/tables/` use the **defective T1** (DEV-010) and are superseded by the `*_T1p.csv` tables (T1' in the place of T1); the "n=24-138" range quoted above belongs to the defective T1.
+- `results/review/` (from `scripts/14_review_analyses.py`, post hoc, DEV-012): `permutation_tests.csv`, `strata_*.csv`, `power_vs_po.csv`, `multi_section_strata.csv`, `context_budget.csv`, `no_context_risk_sensitivity.csv`,
+  `missingness_by_condition.csv`, `fail_as_third_outcome.csv`, `run_timeline.csv`, `t1p_aliasing.json`, `h1_orig_length_covariate.csv`, `h3_on_E.csv`, `t1_vs_t1p_common_prs.csv`, `rq5_paired.csv`, `fault_injection_types.csv`,
+  `p2_flip_T1p.csv`, `era_strata.csv`, `test_vs_source.csv`.
+- `results/audit_superseded/`: the manual-audit files, drawn from the defective T1; superseded, not evidence.

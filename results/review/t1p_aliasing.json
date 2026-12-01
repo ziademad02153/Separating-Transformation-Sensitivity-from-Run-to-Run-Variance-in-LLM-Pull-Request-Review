@@ -1,0 +1,13 @@
+{
+ "n_changed": 146,
+ "reuse_across_functions": 87,
+ "reuse_within_function": 0,
+ "self_cls_renamed": 1,
+ "examples": [
+  [
+   "sympy__sympy-20018",
+   "RandomMatrixEnsemble.__new__",
+   "self"
+  ]
+ ]
+}

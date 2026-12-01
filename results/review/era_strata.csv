@@ -1,0 +1,21 @@
+model,era,n_prs,FP_orig,cond,E
+qwen3-coder:latest,created <= 2015,47,0.20425531914893616,,
+qwen3-coder:latest,created >= 2016,153,0.16993464052287582,,
+qwen3-coder:latest,created <= 2015,34,,T1p,0.058823529411764705
+qwen3-coder:latest,created >= 2016,112,,T1p,0.08508928571428573
+qwen3-coder:latest,created <= 2015,5,,T2,0.08
+qwen3-coder:latest,created >= 2016,20,,T2,0.05
+qwen3-coder:latest,created <= 2015,22,,T3,0.038181818181818185
+qwen3-coder:latest,created >= 2016,76,,T3,0.08631578947368422
+qwen3-coder:latest,created <= 2015,35,,T4,0.011428571428571432
+qwen3-coder:latest,created >= 2016,85,,T4,0.020705882352941175
+gpt-oss:20b,created <= 2015,47,0.42553191489361697,,
+gpt-oss:20b,created >= 2016,152,0.37796052631578947,,
+gpt-oss:20b,created <= 2015,34,,T1p,-0.04794117647058822
+gpt-oss:20b,created >= 2016,111,,T1p,0.03851351351351351
+gpt-oss:20b,created <= 2015,5,,T2,-0.007999999999999997
+gpt-oss:20b,created >= 2016,19,,T2,0.008421052631578954
+gpt-oss:20b,created <= 2015,22,,T3,0.010909090909090908
+gpt-oss:20b,created >= 2016,75,,T3,0.03920000000000001
+gpt-oss:20b,created <= 2015,35,,T4,0.029142857142857154
+gpt-oss:20b,created >= 2016,84,,T4,0.04912698412698413

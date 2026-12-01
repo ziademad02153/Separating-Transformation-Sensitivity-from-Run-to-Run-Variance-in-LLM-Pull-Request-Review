@@ -216,7 +216,7 @@ def write_tex(name, body):
 CLS = {"above": r"$>$SESOI", "equiv": "Equiv.", "incon": "Incon.", "below": r"$<$$-$SESOI"}
 
 
-def main_table_tex(t, caption_key=None, use_holm=True):
+def main_table_tex(t, caption_key=None, use_holm=True, use_class=True):
     lines = []
     for m in MODELS:
         first = True
@@ -347,8 +347,22 @@ def main():
     check("T2_primary_tau07_noops_excluded_T1p.csv", t_app)
     check("T2_primary_tau07_T1p.csv", t_itt)
 
-    write_tex("tab_primary", main_table_tex(t_app))
-    write_tex("tab_itt", main_table_tex(t_itt))
+    permf = ROOT / "results" / "review" / "permutation_tests.csv"
+    perm = pd.read_csv(permf) if permf.exists() else None
+    prow = []
+    for m_ in MODELS:
+        first = True
+        for c_ in TR:
+            r_ = t_app[(t_app.model == m_) & (t_app.cond == c_)].iloc[0]
+            i_ = t_itt[(t_itt.model == m_) & (t_itt.cond == c_)].iloc[0]
+            ph = pfmt(perm[(perm.model == m_) & (perm.cond == c_)].iloc[0].p_perm_E_holm) if perm is not None else "--"
+            mm = rf"\multirow{{4}}{{*}}{{{SHORT[m_]}}}" if first else ""
+            first = False
+            prow.append(f"{mm} & {LABEL[c_]} & {int(r_.n_prs)} & {pct(r_.mean_B)} & {pct(r_.mean_X)} & {pct(r_.mean_E)} [{pct(r_.ci_low)}, {pct(r_.ci_high)}] & "
+                        f"{pfmt(r_.p_holm)} & {ph} & {CLS[r_['class']]} & {pct(i_.mean_E)} [{pct(i_.ci_low)}, {pct(i_.ci_high)}] \\\\")
+        prow.append(r"\midrule" if m_ == list(MODELS)[0] else "")
+    write_tex("tab_primary", "\n".join(prow))
+    write_tex("tab_itt", main_table_tex(t_itt, use_class=False))
     for t, nm in ((t_app, "app"), (t_itt, "itt")):
         for r in t.itertuples():
             k = f"{nm}_{SHORT[r.model].replace('-', '').replace('3', '').lower()}_{r.cond}"
@@ -869,7 +883,7 @@ def main():
         ax.errorbar(100 * o.mean_E, y + 0.13, xerr=[[100 * (o.mean_E - o.ci_low)], [100 * (o.ci_high - o.mean_E)]],
                     fmt="s", color=ORANGE, mfc="white", ms=4, capsize=2, label="T1 (defective)" if i == 0 else None)
         ax.errorbar(100 * n.mean_E, y - 0.13, xerr=[[100 * (n.mean_E - n.ci_low)], [100 * (n.ci_high - n.mean_E)]],
-                    fmt="o", color=BLUE, ms=4.5, capsize=2, label="T1' (scope-aware)" if i == 0 else None)
+                    fmt="o", color=BLUE, ms=4.5, capsize=2, label="T1′ (scope-aware)" if i == 0 else None)
     ax.set_yticks(range(len(MODELS)))
     ax.set_yticklabels([SHORT[m] for m in MODELS][::-1])
     ax.set_xlabel("Excess flip $E$ (percentage points)")

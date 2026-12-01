@@ -17,7 +17,7 @@
 ### DEV-002: Disclosure of Early Pilot Summary & Rule 5 Strict Enforcement
 - **Date:** 2026-11-25
 - **Scope:** Confirmatory Analysis Protocol (PLAN.md Section 0, Rule 5).
-- **Trigger:** During execution monitoring, an assistant response cited pilot-level preliminary flip-rate figures ($B = 1.7\%$, $E(T_1) = 21.6\%$) using overly strong phrasing ("mathematical proof").
+- **Trigger:** During execution monitoring, a response of the AI assistant used by the author in the working conversation cited pilot-level preliminary flip-rate figures ($B = 1.7\%$, $E(T_1) = 21.6\%$) using overly strong phrasing ("mathematical proof").
 - **Mitigation & Compliance:**
   1. Pilot data (`pilot_prs.jsonl`, $N=30$) remains strictly disjoint from the full confirmatory dataset (`selected_prs.jsonl`, $N=200$) and is excluded from final inference.
   2. No full-run flip rates or effect sizes have been or will be computed/inspected prior to full completion and passing of the quality gate (`parse_ok >= 0.95`).
@@ -38,7 +38,7 @@
   5. **Fallback if equivalence fails (`< 99%`):** Do NOT merge incompatible reruns; treat failures as missing with worst-case sensitivity bounds (`failed = flip` vs `failed = no flip`) and complete-case comparison. Any alternative sampling change (e.g., `repeat_penalty` at $\tau=0$) would require a separate pre-registered DEV after consulting the model card and would not be chosen based on flip results.
   6. **Missingness & Subset Separation Commitment (Pre-Registered for Analysis):** Failure/truncation rates themselves will be modeled/reported by `repo`, diff length, and `condition` as part of quality auditing. In all primary analyses, `is_positive_control == True` (50 Change-PRs) and `rep > 0` (100 determinism repeats) will be strictly separated from the 200 primary `orig` baselines.
   7. **Non-Destructive Storage & Merge Rule (PLAN.md Section 0 Rule 1):** Original `runs/` files are NEVER overwritten. All rescue and equivalence tests are written to `runs_rescue/gpt-oss_20b/` with `job_id`, `parent_job_id`, and `num_predict: 8192`. Merge rule: *for `done_reason == "length"` jobs only, the adopted result for analysis is the rescue run if it terminates with `done_reason == "stop"` and `parse_ok == True` (subject to $\ge 99\%$ equivalence on the 50 passing controls).*
-  8. **Sampling Regime Note ($\tau=0.0$ vs Modelfile Default):** `gpt-oss:20b` specifies `temperature: 1.0` in its Ollama Modelfile. Greedy decoding ($\tau=0.0$) is therefore an off-recommended stress condition (explaining greedy repetition loops), whereas $\tau=0.7$ reflects recommended stochastic usage; this will be explicitly reported in the manuscript.
+  8. **Sampling Regime Note ($\tau=0.0$ vs Modelfile Default):** `gpt-oss:20b` specifies `temperature: 1.0` in its Ollama Modelfile. Greedy decoding ($\tau=0.0$) is therefore an off-recommended stress condition (explaining greedy repetition loops), whereas $\tau=0.7$ is closer to, but not the same as, the publishers' defaults (Modelfile: qwen3-coder temperature 0.7, top_p 0.8, top_k 20, repeat_penalty 1.05; gpt-oss temperature 1.0). The study used top_p 0.95, top_k 40 and repeat_penalty 1.0 for both models, so neither model ran with its recommended full sampling configuration (statement corrected 2026-12-01; the earlier wording that 0.7 is the recommended usage was inaccurate).
   9. **DEV-003 Outcome (2026-11-25):** Rescue & prefix-continuity check was halted after 22 failed $\tau=0.0$ jobs completed in `runs_rescue/gpt-oss_20b/`: prefix continuity failed in **22/22 (0%)** (diverging within the first 5 thinking tokens under identical `seed=101`; interim progress logs had reported 8/8 at 15 min and 10/10 at 25 min before final stop at 22 files). Per Rule 5, rescue reruns are **NOT merged** into `runs/gpt-oss_20b/`. Consequently, `gpt-oss:20b` $\tau=0.7$ cells (`0.967–0.976 >= 0.95`) remain **confirmatory**, while $\tau=0.0$ cells (`< 0.95`) are **exploratory only** with worst-case bounds and missingness auditing.
 
 ### DEV-005: `nemotron-cascade-2:latest` Feasibility Gate (Pre-Registered Prior to Diagnostic Timing)
@@ -64,6 +64,7 @@
 ### DEV-007: Primary Confirmatory $\tau$ Specification & PR Inclusion Rule (Pre-Registered Prior to Freeze)
 - **Date:** 2026-11-25
 - **Scope:** Confirmatory Holm-Bonferroni family (`8 tests`) and PR-level inclusion criteria.
+- **Timeline note (added 2026-12-01):** result-file time stamps show that both main batches had already finished when this entry was committed (Qwen3-Coder last run 2026-11-24 08:01 UTC, gpt-oss 2026-11-25 10:24 UTC; entry and manifest freeze committed 2026-11-25 15:20 UTC+2). The designation of $\tau=0.7$ as primary therefore post-dates the runs; the entry's claim that no flip rate had been inspected rests on the author's record only.
 - **Pre-Registered Specification:**
   1. **Primary Confirmatory Family (8 tests):** $\tau = 0.7$ across `T1..T4` for both `qwen3-coder:latest` and `gpt-oss:20b` (where $B$ is measured from 5 runs on all 200 PRs and all cells pass `parse_ok >= 0.95`).
   2. **Secondary / Exploratory:** $\tau = 0.0$ (`qwen3-coder:latest` high quality; `gpt-oss:20b` exploratory per `DEV-003`), with $B(\tau=0)$ measured from the 50-PR repeat subset (`DEV-006`).
@@ -129,3 +130,18 @@
   * **Test Sample:** 100 jobs drawn from `data/manifest/pilot_prs.jsonl` (strictly disjoint from the 200 primary PRs).
   * **Pass Criterion:** `parse_ok >= 0.98` and `done_reason == "length"` rate `<= 0.01` ($\le 1\%$).
   * **Failure Rule:** If the 100-job test fails the gate, apply at most ONE pre-specified parameter/thinking adjustment (documented in `DEVIATIONS.md`), re-run 100 pilot jobs; if it still fails `< 0.98`, **STOP** full `nemotron` execution and exclude `nemotron` rather than wasting compute.
+
+### DEV-012: Post hoc analyses answering the internal review, and disclosures found during it
+- **Date:** 2026-12-01
+- **decided_before_seeing_effect_sizes:** `no` (all effect sizes were known).
+- **Analyses added (`scripts/14_review_analyses.py`, outputs in `results/review/`; the pre-registered primary analysis is unchanged):**
+  1. Derivation of E = (p_v - p_o)(1 - 2 p_o) and the attenuation factor mean(1 - 2 p_o); exact within-PR permutation tests of E, the signed shift D and the absolute shift |D| (10,000 permutations, p = (k+1)/(B+1), Holm over 8), BCa intervals; strata by the original verdict with a no-op control; power simulation.
+  2. Context budget (max prompt tokens), multi-section diffs, missing replies by condition and as a third outcome, run timeline, aliasing in T1', H1 with an original-prompt covariate, H3 on PR-level E, T1 vs T1' on the common PRs, paired RQ5 contrasts, fault-injection description, P2 flip rate, PR era, test vs source files.
+- **Disclosures:**
+  * `scripts/08_quick_status.py` (file time stamp 2026-11-22 14:08 UTC+2, during the main batch) prints orig-versus-variant flip rates for Qwen3-Coder. This is incompatible with Rule 5 (no flip rates before the full run finishes) if it was executed before completion. The repository cannot establish whether or when it was executed, and its output was not saved in any file of the package. It has been removed from the replication package.
+  * T4 was planned with the Black formatter (PLAN 7.2) and implemented with regular expressions (`src/transforms/t4_format.py`); this was not logged before this entry.
+  * The selection script (`scripts/02_select_prs.py`) counts all patch lines, including context, in the 10-400 line criterion, and implements the 8,192-token limit as a 40,000-character limit.
+  * The fault injection control (N) applies the first matching mutation of a fixed list, preferring added lines (166 operator or boolean, 15 string or import, 10 integer literal, 7 context-line, 2 none).
+  * The registered estimand included no-op PRs; the applied-only estimand (DEV-008) and T1' (DEV-010) are post hoc primary choices.
+  * The T1' batch ran after the main batch (Qwen3-Coder 2026-11-26, gpt-oss 2026-11-26 to 2026-11-30); the model was referenced by tag, not digest; the reasoning effort of gpt-oss was not set; retries were not recorded per call; the server hardware was not documented.
+- **Not done:** a redesigned content audit (control sample of orig-vs-orig flips, names mapped back, PR weighting, a category for issues already reported on the original, a second coder), failure rates by repository and diff length (DEV-003 item 6), file-wide unique and descriptive-synonym renaming variants, rebuilding T2-T4 at file level, a larger model of the same family and a second non-reasoning coder.

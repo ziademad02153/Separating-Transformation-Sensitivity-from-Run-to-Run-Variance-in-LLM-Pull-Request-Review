@@ -1,0 +1,20 @@
+# Local git history of the working repository (author-controlled dates; no third-party time stamp)
+0529c71 2026-11-26 14:20:03 +0200 Ziad Emad | feat/test: add DEV-010 interpretation rule, T1' scope-aware renamer, strict V2, and unit tests
+7131ae1 2026-11-26 10:10:56 +0200 Ziad Emad | docs/feat: DEV-008 no-op exclusion via prompt_sha256
+2f2daa2 2026-11-25 15:20:12 +0200 Ziad Emad | freeze: MANIFEST.json (13,495 hashes), DEV-007, quality_gate.csv
+3ad6038 2026-11-25 14:59:03 +0200 Ziad Emad | docs/feat: finalize DEV-005 outcome, Holm=8 in PREREG, and 09_analyze + synthetic tests
+20caf1f 2026-11-25 14:53:14 +0200 Ziad Emad | docs: record DEV-006 G2 non-determinism at tau=0.0
+bb72895 2026-11-25 14:47:05 +0200 Ziad Emad | docs: record exact 0/22 prefix continuity in DEV-003
+833bf24 2026-11-25 14:46:27 +0200 Ziad Emad | docs: fix DEV-003 count and pre-register DEV-005 nemotron feasibility gate
+8b6dfd6 2026-11-25 13:03:17 +0200 Ziad Emad | docs/feat: record DEV-003 outcome, set nemotron num_predict=8192, add DEV-004 100-job pilot test
+40790dd 2026-11-25 10:14:12 +0200 Ziad Emad | docs: add non-destructive merge rule, DEV-004 nemotron gate, and honest ENVIRONMENT.md
+fd8b9f6 2026-11-25 10:07:57 +0200 Ziad Emad | docs: add cell-level gate and missingness commitments to DEV-003
+17ae2d8 2026-11-25 10:04:03 +0200 Ziad Emad | feat(runner): add --models filter; pre-register DEV-003 and test IDs
+12ed216 2026-11-25 09:57:38 +0200 Ziad Emad | docs: clarify DEV-001 uniform prompt directive and remove duplicate heading
+ab091ce 2026-11-25 09:47:04 +0200 Ziad Emad | docs: add DEV-002 to DEVIATIONS.md enforcing Rule 5
+a8219e6 2026-11-24 09:57:44 +0200 Ziad Emad | feat(runner): pause and retry when network drops rather than recording failure
+4abf5dc 2026-11-24 09:53:17 +0200 Ziad Emad | fix(runner): ensure network_error records are not skipped on resume
+e14527a 2026-11-19 18:47:03 +0200 Ziad Emad | DEV-001: set num_predict 4096 for nemotron as well
+713b9ed 2026-11-19 14:10:40 +0200 Ziad Emad | Build full study jobs (19,500 jobs) and verify all 200 PR variants (Gate G3 PASSED)
+396b052 2026-11-19 14:09:14 +0200 Ziad Emad | Freeze Pre-Registration (PREREG.md) with pilot findings and MANIFEST.json
+b535151 2026-11-19 11:53:15 +0200 Ziad Emad | Complete Phase 1: robust transformations, review harness, jobs generator, and runner

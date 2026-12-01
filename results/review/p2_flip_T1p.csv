@@ -1,0 +1,5 @@
+model,prompt,n_applied_prs,flip_rate_orig_vs_T1p
+qwen3-coder:latest,p1,24,0.125
+qwen3-coder:latest,p2_sensitivity,24,0.08333333333333333
+gpt-oss:20b,p1,17,0.11764705882352941
+gpt-oss:20b,p2_sensitivity,21,0.2857142857142857

@@ -1,0 +1,3 @@
+model,n_runs,max_ptok,p99_ptok,max_total,n_total_gt_8192,n_ptok_gt_ctx_minus_npred,prs_with_risk,n_ptok_ge_8000
+qwen3-coder:latest,7730,4421,4075.0,4554,0,0,0,0
+gpt-oss:20b,7730,4433,4091.0,8192,0,76,5,0

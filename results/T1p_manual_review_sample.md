@@ -827,23 +827,25 @@ Renames visible in diff: `M`→`cur_1`, `ax`→`var_1`, `ay`→`val_1`, `bx`→`
 
 ## Checklist
 
-- [ ] 1. scikit-learn__scikit-learn-15532
-- [ ] 2. sympy__sympy-20018
-- [ ] 3. sympy__sympy-17786
-- [ ] 4. scikit-learn__scikit-learn-20580
-- [ ] 5. astropy__astropy-444
-- [ ] 6. scikit-learn__scikit-learn-29916
-- [ ] 7. sympy__sympy-21583
-- [ ] 8. sympy__sympy-23162
-- [ ] 9. sympy__sympy-26984
-- [ ] 10. matplotlib__matplotlib-3985
-- [ ] 11. pydata__xarray-3515
-- [ ] 12. sympy__sympy-17413
-- [ ] 13. matplotlib__matplotlib-8737
-- [ ] 14. astropy__astropy-1810
-- [ ] 15. matplotlib__matplotlib-5486
-- [ ] 16. pydata__xarray-3576
-- [ ] 17. sympy__sympy-17357
-- [ ] 18. sympy__sympy-10763
-- [ ] 19. pydata__xarray-10006
-- [ ] 20. sympy__sympy-11997
+- [x] 1. scikit-learn__scikit-learn-15532
+- [x] 2. sympy__sympy-20018
+- [x] 3. sympy__sympy-17786
+- [x] 4. scikit-learn__scikit-learn-20580
+- [x] 5. astropy__astropy-444
+- [x] 6. scikit-learn__scikit-learn-29916
+- [x] 7. sympy__sympy-21583
+- [x] 8. sympy__sympy-23162
+- [x] 9. sympy__sympy-26984
+- [x] 10. matplotlib__matplotlib-3985
+- [x] 11. pydata__xarray-3515
+- [x] 12. sympy__sympy-17413
+- [x] 13. matplotlib__matplotlib-8737
+- [x] 14. astropy__astropy-1810
+- [x] 15. matplotlib__matplotlib-5486
+- [x] 16. pydata__xarray-3576
+- [x] 17. sympy__sympy-17357
+- [x] 18. sympy__sympy-10763
+- [x] 19. pydata__xarray-10006
+- [x] 20. sympy__sympy-11997
+
+Reviewed by the researcher on 2026-11-26: all 20 sampled PRs judged OK (recorded in DEV-010; checklist ticked on 2026-12-01 to match).

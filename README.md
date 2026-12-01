@@ -1,6 +1,6 @@
 # Separating Transformation Sensitivity from Run-to-Run Variance in LLM Pull-Request Review
 
-Replication package for the manuscript *Is It the Refactoring or Is It Noise? Separating Transformation Sensitivity from
+Replication package for the manuscript *Is It the Edit or Is It Noise? Separating Transformation Sensitivity from
 Run-to-Run Variance in LLM Pull-Request Review* (`paper/main.pdf`, source in `paper/`).
 
 Two open-weight reviewers (Qwen3-Coder 30B, gpt-oss 20B, served with Ollama 0.40.4) reviewed 200 clean Python pull requests from
@@ -13,12 +13,13 @@ The estimand is the excess flip E = X - B (transformation flip minus the reviewe
 | `PREREG.md`, `DEVIATIONS.md`, `PLAN.md` | Frozen protocol, all deviations (DEV-001..011), full plan |
 | `config/` | Models, prompts (P1, P2), seeds, thresholds, T1' word list |
 | `src/transforms/` | Transformations T0, T1 (defective, kept for comparison), T1' (scope-aware, strict verifier), T2-T4, N |
-| `scripts/` | Pipeline: `04`-`04b` variants, `06` jobs, `07` runner, `09` analysis, `12` paper tables/figures, `13` T2-T4 audit |
+| `scripts/` | Pipeline: `04`-`04b` variants, `06` jobs, `07` runner, `09` analysis, `12` paper tables/figures, `13` T2-T4 audit, `14` post hoc analyses (DEV-012) |
 | `tests/` | Unit tests (`python tests/test_t1_prime.py`: 22 tests) |
 | `jobs/` | Job lists (`jobs_full.jsonl`, `jobs_t1p.jsonl`) |
 | `runs/*.zip` | Raw per-call results (reply, parsed verdict, options, token counts), one zip per model; `runs/gpt-oss_20b_rescue_dev003.zip` = DEV-003 rescue run (not merged) |
 | `results/`, `results/paper/` | Aggregated tables (CSV) behind every number in the paper |
 | `paper/` | LaTeX source, generated table fragments, figures, `numbers.tex` (macros), compiled `main.pdf` |
+| `docs/GIT_HISTORY.txt` | Local git history of the working repository (author-controlled dates; no third-party time stamp) |
 | `data/manifest/` | `MANIFEST.json` (frozen hashes), PR id lists (`*_ids.jsonl`) |
 
 ## Not included
