@@ -4,7 +4,11 @@
   "and     and",
   "and    and"
  ],
- "decimal_numbers_in_text_not_found_in_results": [],
+ "decimal_numbers_in_text_not_found_in_results": [
+  "1.62",
+  "10.5281",
+  "45.3"
+ ],
  "declarations_manuscript_vs_title_page_equal": {
   "Funding": true,
   "Competing": true,

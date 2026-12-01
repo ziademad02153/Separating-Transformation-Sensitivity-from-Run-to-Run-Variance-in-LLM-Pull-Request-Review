@@ -7,6 +7,8 @@ Two open-weight reviewers (Qwen3-Coder 30B, gpt-oss 20B, served with Ollama 0.40
 SWR-Bench in original form and under four semantics-preserving transformations, five seeded runs per cell at temperature 0.7.
 The estimand is the excess flip E = X - B (transformation flip minus the reviewer's own run-to-run flip).
 
+Archived version: [doi:10.5281/zenodo.24724416](https://doi.org/10.5281/zenodo.24724416)
+
 ## Contents
 | Path | What |
 |---|---|
