@@ -10,16 +10,17 @@ The estimand is the excess flip E = X - B (transformation flip minus the reviewe
 ## Contents
 | Path | What |
 |---|---|
-| `PREREG.md`, `DEVIATIONS.md`, `PLAN.md` | Frozen protocol, all deviations (DEV-001..011), full plan |
+| `PREREG.md`, `DEVIATIONS.md`, `PLAN.md` | Frozen protocol, all deviations (DEV-001..013), full plan |
 | `config/` | Models, prompts (P1, P2), seeds, thresholds, T1' word list |
 | `src/transforms/` | Transformations T0, T1 (defective, kept for comparison), T1' (scope-aware, strict verifier), T2-T4, N |
-| `scripts/` | Pipeline: `04`-`04b` variants, `06` jobs, `07` runner, `09` analysis, `12` paper tables/figures, `13` T2-T4 audit, `14`-`15` post hoc analyses (DEV-012); `results/audit_v2/` holds a content-audit sheet that is coded with an AI assistant under the author's direction and reviewed by the author (single coder, descriptive; DEV-012 addendum) |
+| `scripts/` | Pipeline: `04`-`04b` variants, `06` jobs, `07` runner, `09` analysis, `12` paper tables/figures, `13` T2-T4 audit, `14`-`15` post hoc analyses (DEV-012), `16` final audits, `17`+`21` same-batch re-run and its analysis (DEV-013), `18`+`20` content coding of issue reports; `results/audit_v2/` holds a content-audit sheet that is coded with an AI assistant under the author's direction and reviewed by the author (single coder, descriptive; DEV-012 addendum) |
 | `tests/` | Unit tests (`python tests/test_t1_prime.py`: 22 tests) |
-| `jobs/` | Job lists (`jobs_full.jsonl`, `jobs_t1p.jsonl`) |
-| `runs/*.zip` | Raw per-call results (reply, parsed verdict, options, token counts), one zip per model; `runs/gpt-oss_20b_rescue_dev003.zip` = DEV-003 rescue run (not merged) |
+| `jobs/` | Job lists (`jobs_full.jsonl`, `jobs_t1p.jsonl`, `jobs_dev013.jsonl`) |
+| `runs/*.zip` | Raw per-call results (reply, parsed verdict, options, token counts), one zip per model; `runs/gpt-oss_20b_rescue_dev003.zip` = DEV-003 rescue run (not merged); `runs/qwen3-coder_dev013.zip` = same-batch re-run (DEV-013) |
 | `results/`, `results/paper/` | Aggregated tables (CSV) behind every number in the paper |
 | `paper/` | LaTeX source, generated table fragments, figures, `numbers.tex` (macros), compiled `main.pdf` |
 | `docs/GIT_HISTORY.txt` | Local git history of the working repository (author-controlled dates; no third-party time stamp) |
+| `submission/` | Compiled manuscript, title page and cover letter; the generative-AI tool and model names appear in the submitted manuscript, not in this repository copy |
 | `data/manifest/` | `MANIFEST.json` (frozen hashes), PR id lists (`*_ids.jsonl`) |
 
 ## Not included
