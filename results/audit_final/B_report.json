@@ -4,10 +4,7 @@
   "and     and",
   "and    and"
  ],
- "decimal_numbers_in_text_not_found_in_results": [
-  "1.62",
-  "45.3"
- ],
+ "decimal_numbers_in_text_not_found_in_results": [],
  "declarations_manuscript_vs_title_page_equal": {
   "Funding": true,
   "Competing": true,
@@ -23,12 +20,12 @@
  "cover_letter_numbers": {
   "15,460 mentioned": true,
   "7--8 points": false,
-  "registered protocol": true
+  "registered protocol": false
  },
  "abstract_words": 240,
  "bib": {
-  "entries": 24,
-  "cited": 24,
+  "entries": 26,
+  "cited": 26,
   "cited_not_in_bib": [],
   "in_bib_not_cited": [],
   "others_in_author_lists": 0

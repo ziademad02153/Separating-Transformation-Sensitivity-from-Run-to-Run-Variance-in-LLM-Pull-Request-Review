@@ -1,4 +1,4 @@
-# Final pre-submission audit (2026-12-02)
+# Final pre-submission audit (2026-12-01)
 
 Scripts: `scripts/16_final_audit_A.py` (integrity and independent recomputation), `16_final_audit_B.py` (text and repository checks), `16_final_audit_C.py` (exact cross-fitting counts).
 
