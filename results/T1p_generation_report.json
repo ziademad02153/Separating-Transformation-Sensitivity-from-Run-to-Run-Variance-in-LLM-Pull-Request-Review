@@ -1,0 +1,3803 @@
+{
+  "n_prs": 200,
+  "n_changed": 146,
+  "no_op_rate": 0.27,
+  "file_status_counts": {
+    "renamed": 235,
+    "no_eligible_locals": 119,
+    "parse_failed": 8,
+    "patch_failed": 22,
+    "fetch_failed": 7,
+    "renamed_outside_diff": 20,
+    "v2_failed": 4
+  },
+  "v2_pass_rate_among_attempted_files": 0.9846,
+  "wordlist": [
+    "var",
+    "val",
+    "item",
+    "elem",
+    "node",
+    "entry",
+    "token",
+    "temp",
+    "buf",
+    "obj",
+    "ptr",
+    "idx",
+    "cur",
+    "res",
+    "rec",
+    "step",
+    "arg",
+    "param",
+    "chunk",
+    "blk"
+  ],
+  "per_pr": [
+    {
+      "pr_id": "sympy__sympy-22414",
+      "no_op": false,
+      "n_visible_lines_changed": 35,
+      "files": [
+        {
+          "path": "sympy/tensor/array/expressions/conv_array_to_matrix.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 24
+        },
+        {
+          "path": "sympy/tensor/array/expressions/tests/test_convert_array_to_matrix.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 11
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-20265",
+      "no_op": false,
+      "n_visible_lines_changed": 7,
+      "files": [
+        {
+          "path": "lib/matplotlib/legend_handler.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "lib/matplotlib/tests/test_legend.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-19606",
+      "no_op": false,
+      "n_visible_lines_changed": 12,
+      "files": [
+        {
+          "path": "lib/mpl_toolkits/mplot3d/axes3d.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 12
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-7525",
+      "no_op": false,
+      "n_visible_lines_changed": 12,
+      "files": [
+        {
+          "path": "sympy/sets/sets.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sympy/stats/rv.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/physics/quantum/tests/test_matrixutils.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "psf__requests-309",
+      "no_op": false,
+      "n_visible_lines_changed": 2,
+      "files": [
+        {
+          "path": "requests/auth.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "requests/models.py",
+          "n_sections": 2,
+          "status": "parse_failed",
+          "detail": "multiple exception types must be parenthesized (<unknown>, line 452)"
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-6710",
+      "no_op": false,
+      "n_visible_lines_changed": 8,
+      "files": [
+        {
+          "path": "xarray/backends/api.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        },
+        {
+          "path": "xarray/backends/rasterio_.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-20018",
+      "no_op": false,
+      "n_visible_lines_changed": 36,
+      "files": [
+        {
+          "path": "sympy/core/tests/test_args.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "sympy/stats/random_matrix_models.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 27
+        },
+        {
+          "path": "sympy/stats/tests/test_random_matrix.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-17413",
+      "no_op": false,
+      "n_visible_lines_changed": 12,
+      "files": [
+        {
+          "path": "sympy/core/function.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "sympy/matrices/expressions/hadamard.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 10
+        },
+        {
+          "path": "sympy/matrices/expressions/matexpr.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/matrices/expressions/tests/test_derivatives.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-23026",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/physics/quantum/matrixutils.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-3515",
+      "no_op": false,
+      "n_visible_lines_changed": 8,
+      "files": [
+        {
+          "path": "xarray/core/dataarray.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/core/dataset.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/core/variable.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/tests/test_dask.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-3755",
+      "no_op": false,
+      "n_visible_lines_changed": 7,
+      "files": [
+        {
+          "path": "lib/matplotlib/tests/test_colors.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        }
+      ]
+    },
+    {
+      "pr_id": "psf__requests-426",
+      "no_op": false,
+      "n_visible_lines_changed": 42,
+      "files": [
+        {
+          "path": "test_requests.py",
+          "n_sections": 4,
+          "status": "renamed",
+          "visible_lines_changed": 25
+        },
+        {
+          "path": "requests/models.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        },
+        {
+          "path": "requests/utils.py",
+          "n_sections": 3,
+          "status": "renamed",
+          "visible_lines_changed": 10
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-20165",
+      "no_op": false,
+      "n_visible_lines_changed": 5,
+      "files": [
+        {
+          "path": "sklearn/utils/tests/test_validation.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sklearn/utils/validation.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 1
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-3196",
+      "no_op": false,
+      "n_visible_lines_changed": 7,
+      "files": [
+        {
+          "path": "sklearn/utils/testing.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-16270",
+      "no_op": false,
+      "n_visible_lines_changed": 27,
+      "files": [
+        {
+          "path": "sympy/printing/latex.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 1806"
+        },
+        {
+          "path": "sympy/printing/mathml.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 1210"
+        },
+        {
+          "path": "sympy/printing/pretty/pretty.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        },
+        {
+          "path": "sympy/printing/pretty/tests/test_pretty.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 20
+        },
+        {
+          "path": "sympy/printing/tests/test_latex.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 705"
+        },
+        {
+          "path": "sympy/printing/tests/test_mathml.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 1240"
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-2506",
+      "no_op": false,
+      "n_visible_lines_changed": 14,
+      "files": [
+        {
+          "path": "xarray/core/dataset.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/tests/test_dataset.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 14
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-2178",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/solvers/solvers.py",
+          "n_sections": 1,
+          "status": "parse_failed",
+          "detail": "invalid non-printable character U+FEFF (<unknown>, line 1)"
+        },
+        {
+          "path": "sympy/solvers/tests/test_solvers.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-697",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/matrices/__init__.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/matrices/matrices.py",
+          "n_sections": 2,
+          "status": "parse_failed",
+          "detail": "Missing parentheses in call to 'print'. Did you mean print(...)? (<unknown>, line 1099)"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-7415",
+      "no_op": false,
+      "n_visible_lines_changed": 5,
+      "files": [
+        {
+          "path": "sklearn/tests/test_base.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-6745",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/pylab_examples/broken_axis.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-21500",
+      "no_op": false,
+      "n_visible_lines_changed": 21,
+      "files": [
+        {
+          "path": "sympy/matrices/dense.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 21
+        },
+        {
+          "path": "sympy/matrices/tests/test_matrices.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-19669",
+      "no_op": false,
+      "n_visible_lines_changed": 22,
+      "files": [
+        {
+          "path": "sklearn/conftest.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sklearn/datasets/_kddcup99.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 14
+        },
+        {
+          "path": "sklearn/datasets/tests/test_kddcup99.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-25622",
+      "no_op": false,
+      "n_visible_lines_changed": 22,
+      "files": [
+        {
+          "path": "sympy/parsing/latex/lark/transformer.py",
+          "n_sections": 4,
+          "status": "renamed",
+          "visible_lines_changed": 22
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-12813",
+      "no_op": false,
+      "n_visible_lines_changed": 5,
+      "files": [
+        {
+          "path": "sympy/integrals/tests/test_heurisch.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "sympy/simplify/tests/test_hyperexpand.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-15549",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "astropy/cosmology/parameter/tests/test_parameter.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-2988",
+      "no_op": false,
+      "n_visible_lines_changed": 8,
+      "files": [
+        {
+          "path": "conftest.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        },
+        {
+          "path": "xarray/tests/__init__.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-21851",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "maint_tools/test_docstrings.py",
+          "n_sections": 1,
+          "status": "fetch_failed"
+        },
+        {
+          "path": "sklearn/metrics/cluster/_unsupervised.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 189"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-9856",
+      "no_op": false,
+      "n_visible_lines_changed": 4,
+      "files": [
+        {
+          "path": "sympy/functions/combinatorial/factorials.py",
+          "n_sections": 5,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sympy/functions/combinatorial/tests/test_comb_factorials.py",
+          "n_sections": 4,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-26984",
+      "no_op": false,
+      "n_visible_lines_changed": 4,
+      "files": [
+        {
+          "path": "sympy/physics/secondquant.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/physics/tests/test_secondquant.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-8737",
+      "no_op": false,
+      "n_visible_lines_changed": 26,
+      "files": [
+        {
+          "path": "lib/matplotlib/contour.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        },
+        {
+          "path": "lib/matplotlib/tests/test_contour.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 19
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-17176",
+      "no_op": false,
+      "n_visible_lines_changed": 16,
+      "files": [
+        {
+          "path": "sympy/logic/boolalg.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 16
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-19932",
+      "no_op": false,
+      "n_visible_lines_changed": 29,
+      "files": [
+        {
+          "path": "sympy/simplify/sqrtdenest.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 21
+        },
+        {
+          "path": "sympy/simplify/tests/test_sqrtdenest.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-21583",
+      "no_op": false,
+      "n_visible_lines_changed": 22,
+      "files": [
+        {
+          "path": "sympy/physics/continuum_mechanics/beam.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 22
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-19359",
+      "no_op": false,
+      "n_visible_lines_changed": 4,
+      "files": [
+        {
+          "path": "examples/event_handling/trifinder_event_demo.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "examples/lines_bars_and_markers/psd_demo.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "examples/misc/custom_projection.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "examples/scales/symlog_demo.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "examples/shapes_and_collections/ellipse_demo.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "examples/text_labels_and_annotations/multiline.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "examples/userdemo/simple_legend01.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-15532",
+      "no_op": false,
+      "n_visible_lines_changed": 50,
+      "files": [
+        {
+          "path": "maint_tools/test_docstrings.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 50
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-6283",
+      "no_op": false,
+      "n_visible_lines_changed": 9,
+      "files": [
+        {
+          "path": "lib/matplotlib/backends/backend_macosx.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 9
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-21952",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sklearn/linear_model/_quantile.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 200"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-12175",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "setup.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-1039",
+      "no_op": false,
+      "n_visible_lines_changed": 23,
+      "files": [
+        {
+          "path": "sklearn/manifold/tests/test_locally_linear.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 23
+        },
+        {
+          "path": "sklearn/manifold/locally_linear.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        }
+      ]
+    },
+    {
+      "pr_id": "pytest-dev__pytest-2150",
+      "no_op": false,
+      "n_visible_lines_changed": 15,
+      "files": [
+        {
+          "path": "_pytest/recwarn.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "testing/test_recwarn.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 15
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-13888",
+      "no_op": false,
+      "n_visible_lines_changed": 3,
+      "files": [
+        {
+          "path": "sympy/simplify/hyperexpand.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        },
+        {
+          "path": "sympy/simplify/tests/test_hyperexpand.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "psf__requests-764",
+      "no_op": false,
+      "n_visible_lines_changed": 9,
+      "files": [
+        {
+          "path": "tests/test_requests.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        },
+        {
+          "path": "requests/models.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-17986",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/sets/fancysets.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 713"
+        },
+        {
+          "path": "sympy/sets/tests/test_fancysets.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 952"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-17704",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "sympy/core/mul.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        },
+        {
+          "path": "sympy/functions/special/error_functions.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 1542"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-29916",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "sklearn/cluster/_hdbscan/hdbscan.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "sklearn/cluster/tests/test_hdbscan.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-23824",
+      "no_op": false,
+      "n_visible_lines_changed": 15,
+      "files": [
+        {
+          "path": "sympy/physics/hep/gamma_matrices.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sympy/physics/hep/tests/test_gamma_matrices.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 11
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-24573",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/utilities/tests/test_lambdify.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 1655"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-17672",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/functions/special/error_functions.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/integrals/tests/test_integrals.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/series/tests/test_limits.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/functions/special/tests/test_error_functions.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "pylint-dev__pylint-6208",
+      "no_op": false,
+      "n_visible_lines_changed": 32,
+      "files": [
+        {
+          "path": "pylint/config/arguments_manager.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "pylint/config/config_file_parser.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 30
+        },
+        {
+          "path": "pylint/config/config_initialization.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-19382",
+      "no_op": false,
+      "n_visible_lines_changed": 24,
+      "files": [
+        {
+          "path": "sympy/series/fourier.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 18
+        },
+        {
+          "path": "sympy/series/tests/test_fourier.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-679",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/linear_model/plot_logistic_l1_l2_sparsity.py",
+          "n_sections": 2,
+          "status": "fetch_failed"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-7897",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sklearn/metrics/classification.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 1369"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-25853",
+      "no_op": false,
+      "n_visible_lines_changed": 28,
+      "files": [
+        {
+          "path": "lib/matplotlib/_layoutgrid.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 19
+        },
+        {
+          "path": "lib/matplotlib/_constrained_layout.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 9
+        }
+      ]
+    },
+    {
+      "pr_id": "psf__requests-5128",
+      "no_op": false,
+      "n_visible_lines_changed": 27,
+      "files": [
+        {
+          "path": "requests/adapters.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 27
+        }
+      ]
+    },
+    {
+      "pr_id": "psf__requests-2124",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "requests/certs.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "setup.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-22483",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/core/relational.py",
+          "n_sections": 1,
+          "status": "parse_failed",
+          "detail": "unmatched ')' (<unknown>, line 115)"
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-6414",
+      "no_op": false,
+      "n_visible_lines_changed": 10,
+      "files": [
+        {
+          "path": "xarray/core/indexing.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/tests/test_units.py",
+          "n_sections": 4,
+          "status": "renamed",
+          "visible_lines_changed": 10
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-16221",
+      "no_op": false,
+      "n_visible_lines_changed": 8,
+      "files": [
+        {
+          "path": "sympy/printing/mathematica.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/printing/tests/test_mathematica.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-889",
+      "no_op": false,
+      "n_visible_lines_changed": 13,
+      "files": [
+        {
+          "path": "sklearn/datasets/samples_generator.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 9
+        },
+        {
+          "path": "sklearn/datasets/tests/test_samples_generator.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-18325",
+      "no_op": false,
+      "n_visible_lines_changed": 7,
+      "files": [
+        {
+          "path": "sympy/core/mul.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 1
+        },
+        {
+          "path": "sympy/core/tests/test_arit.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-20439",
+      "no_op": false,
+      "n_visible_lines_changed": 70,
+      "files": [
+        {
+          "path": "sympy/solvers/ode/tests/test_ode.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 68
+        },
+        {
+          "path": "sympy/solvers/ode/tests/test_single.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-869",
+      "no_op": false,
+      "n_visible_lines_changed": 7,
+      "files": [
+        {
+          "path": "sklearn/pls.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sklearn/tests/test_pls.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-10413",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "lib/matplotlib/figure.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-10474",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sklearn/utils/estimator_checks.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 229"
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-16703",
+      "no_op": false,
+      "n_visible_lines_changed": 10,
+      "files": [
+        {
+          "path": "astropy/units/tests/test_format.py",
+          "n_sections": 3,
+          "status": "renamed",
+          "visible_lines_changed": 10
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-17552",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sklearn/ensemble/_forest.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-344",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "astropy/table/tests/test_row.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "astropy/table/table.py",
+          "n_sections": 1,
+          "status": "parse_failed",
+          "detail": "Missing parentheses in call to 'print'. Did you mean print(...)? (<unknown>, line 329)"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-14316",
+      "no_op": false,
+      "n_visible_lines_changed": 30,
+      "files": [
+        {
+          "path": "sklearn/datasets/openml.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 22
+        },
+        {
+          "path": "sklearn/datasets/tests/test_openml.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-26633",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/miscellaneous/plot_metadata_routing.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-1399",
+      "no_op": false,
+      "n_visible_lines_changed": 12,
+      "files": [
+        {
+          "path": "sympy/core/__init__.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/core/basic.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/utilities/iterables.py",
+          "n_sections": 2,
+          "status": "parse_failed",
+          "detail": "Missing parentheses in call to 'print'. Did you mean print(...)? (<unknown>, line 163)"
+        },
+        {
+          "path": "sympy/utilities/tests/test_iterables.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 12
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-10763",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "sympy/solvers/tests/test_solveset.py",
+          "n_sections": 4,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-13196",
+      "no_op": false,
+      "n_visible_lines_changed": 5,
+      "files": [
+        {
+          "path": "sympy/printing/pycode.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/utilities/tests/test_lambdify.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-23357",
+      "no_op": false,
+      "n_visible_lines_changed": 2,
+      "files": [
+        {
+          "path": "sympy/solvers/tests/test_solvers.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-23941",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/sets/handlers/intersection.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-16637",
+      "no_op": false,
+      "n_visible_lines_changed": 70,
+      "files": [
+        {
+          "path": "sympy/geometry/plane.py",
+          "n_sections": 3,
+          "status": "renamed",
+          "visible_lines_changed": 33
+        },
+        {
+          "path": "sympy/geometry/tests/test_plane.py",
+          "n_sections": 3,
+          "status": "renamed",
+          "visible_lines_changed": 37
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-12606",
+      "no_op": false,
+      "n_visible_lines_changed": 5,
+      "files": [
+        {
+          "path": "sympy/solvers/solveset.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        },
+        {
+          "path": "sympy/solvers/tests/test_solveset.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-1810",
+      "no_op": false,
+      "n_visible_lines_changed": 59,
+      "files": [
+        {
+          "path": "astropy/convolution/tests/test_kernel_class.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 27
+        },
+        {
+          "path": "astropy/convolution/utils.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 32
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-6843",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/pylab_examples/psd_demo_complex.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-11997",
+      "no_op": false,
+      "n_visible_lines_changed": 7,
+      "files": [
+        {
+          "path": "sympy/matrices/tests/test_matrices.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-444",
+      "no_op": false,
+      "n_visible_lines_changed": 18,
+      "files": [
+        {
+          "path": "astropy/wcs/_docutil.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "astropy/wcs/tests/test_wcs.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 10
+        },
+        {
+          "path": "astropy/wcs/wcs.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-7082",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "astropy/coordinates/sites.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-5486",
+      "no_op": false,
+      "n_visible_lines_changed": 25,
+      "files": [
+        {
+          "path": "lib/matplotlib/axes/_axes.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 10
+        },
+        {
+          "path": "lib/matplotlib/axes/_base.py",
+          "n_sections": 2,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        },
+        {
+          "path": "lib/matplotlib/tests/test_text.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 15
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-3900",
+      "no_op": false,
+      "n_visible_lines_changed": 57,
+      "files": [
+        {
+          "path": "xarray/core/formatting.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 20
+        },
+        {
+          "path": "xarray/tests/test_formatting.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 37
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-23450",
+      "no_op": false,
+      "n_visible_lines_changed": 11,
+      "files": [
+        {
+          "path": "sympy/polys/numberfields/primes.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sympy/printing/latex.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sympy/polys/numberfields/tests/test_primes.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-20580",
+      "no_op": false,
+      "n_visible_lines_changed": 1,
+      "files": [
+        {
+          "path": "maint_tools/test_docstrings.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sklearn/covariance/_robust_covariance.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 1
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-30409",
+      "no_op": false,
+      "n_visible_lines_changed": 47,
+      "files": [
+        {
+          "path": "sklearn/inspection/_partial_dependence.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        },
+        {
+          "path": "sklearn/inspection/tests/test_partial_dependence.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 42
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-11756",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "sklearn/cluster/k_means_.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-6310",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/widgets/check_buttons.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-21263",
+      "no_op": false,
+      "n_visible_lines_changed": 11,
+      "files": [
+        {
+          "path": "setupext.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 11
+        }
+      ]
+    },
+    {
+      "pr_id": "pytest-dev__pytest-7872",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "src/_pytest/config/argparsing.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-1110",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sklearn/linear_model/stochastic_gradient.py",
+          "n_sections": 3,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-19709",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/shapes_and_collections/arrow_guide.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-18835",
+      "no_op": false,
+      "n_visible_lines_changed": 8,
+      "files": [
+        {
+          "path": "sympy/utilities/iterables.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        },
+        {
+          "path": "sympy/utilities/tests/test_iterables.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-19459",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "sympy/stats/rv.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/stats/tests/test_stochastic_process.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-17078",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/linear_model/plot_poisson_regression_non_normal_loss.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-18021",
+      "no_op": false,
+      "n_visible_lines_changed": 24,
+      "files": [
+        {
+          "path": "sympy/matrices/common.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 16
+        },
+        {
+          "path": "sympy/matrices/normalforms.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-19495",
+      "no_op": false,
+      "n_visible_lines_changed": 12,
+      "files": [
+        {
+          "path": "sympy/sets/conditionset.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 9
+        },
+        {
+          "path": "sympy/sets/tests/test_conditionset.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-17786",
+      "no_op": false,
+      "n_visible_lines_changed": 10,
+      "files": [
+        {
+          "path": "sympy/utilities/_compilation/compilation.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/utilities/_compilation/util.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        },
+        {
+          "path": "sympy/utilities/tests/test_codegen.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 1
+        },
+        {
+          "path": "sympy/utilities/tests/test_codegen_julia.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "sympy/utilities/tests/test_enumerative.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-3419",
+      "no_op": false,
+      "n_visible_lines_changed": 35,
+      "files": [
+        {
+          "path": "astropy/io/fits/fitsrec.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 19
+        },
+        {
+          "path": "astropy/io/fits/hdu/table.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        },
+        {
+          "path": "astropy/io/fits/tests/test_table.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 11
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-5283",
+      "no_op": false,
+      "n_visible_lines_changed": 64,
+      "files": [
+        {
+          "path": "sklearn/decomposition/tests/test_kernel_pca.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        },
+        {
+          "path": "sklearn/metrics/ranking.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 11
+        },
+        {
+          "path": "sklearn/metrics/tests/test_classification.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 25
+        },
+        {
+          "path": "sklearn/metrics/tests/test_common.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sklearn/tests/test_cross_validation.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 25
+        },
+        {
+          "path": "sklearn/tests/test_grid_search.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sklearn/utils/multiclass.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-13041",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/assumptions/tests/test_query.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        },
+        {
+          "path": "sympy/logic/boolalg.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-3011",
+      "no_op": false,
+      "n_visible_lines_changed": 27,
+      "files": [
+        {
+          "path": "xarray/tests/test_dataarray.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        },
+        {
+          "path": "xarray/tests/test_dataset.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 17
+        },
+        {
+          "path": "xarray/tests/test_plot.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-27444",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/covariance/plot_mahalanobis_distances.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-4979",
+      "no_op": false,
+      "n_visible_lines_changed": 36,
+      "files": [
+        {
+          "path": "astropy/coordinates/funcs.py",
+          "n_sections": 4,
+          "status": "renamed",
+          "visible_lines_changed": 31
+        },
+        {
+          "path": "astropy/coordinates/tests/test_intermediate_transformations.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-24501",
+      "no_op": false,
+      "n_visible_lines_changed": 47,
+      "files": [
+        {
+          "path": "sympy/strategies/core.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 17
+        },
+        {
+          "path": "sympy/strategies/tests/test_core.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 30
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-2462",
+      "no_op": false,
+      "n_visible_lines_changed": 18,
+      "files": [
+        {
+          "path": "sklearn/metrics/tests/test_metrics.py",
+          "n_sections": 3,
+          "status": "renamed",
+          "visible_lines_changed": 15
+        },
+        {
+          "path": "sklearn/metrics/metrics.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-16995",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/sets/handlers/intersection.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "pytest-dev__pytest-1891",
+      "no_op": false,
+      "n_visible_lines_changed": 14,
+      "files": [
+        {
+          "path": "_pytest/assertion/__init__.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        },
+        {
+          "path": "_pytest/config.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        },
+        {
+          "path": "testing/test_assertion.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-5292",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/api/date_demo.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "examples/pylab_examples/centered_ticklabels.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "examples/pylab_examples/scatter_demo2.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-9712",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sklearn/manifold/t_sne.py",
+          "n_sections": 2,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 161"
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-10219",
+      "no_op": false,
+      "n_visible_lines_changed": 9,
+      "files": [
+        {
+          "path": "xarray/core/datatree.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/tests/test_datatree.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 9
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-4506",
+      "no_op": false,
+      "n_visible_lines_changed": 10,
+      "files": [
+        {
+          "path": "sklearn/preprocessing/label.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        },
+        {
+          "path": "sklearn/preprocessing/tests/test_label.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        }
+      ]
+    },
+    {
+      "pr_id": "psf__requests-1117",
+      "no_op": false,
+      "n_visible_lines_changed": 4,
+      "files": [
+        {
+          "path": "requests/adapters.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "requests/sessions.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-22973",
+      "no_op": false,
+      "n_visible_lines_changed": 33,
+      "files": [
+        {
+          "path": "sympy/polys/domains/domain.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/polys/domains/tests/test_domains.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 21
+        },
+        {
+          "path": "sympy/polys/numberfields/basis.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        },
+        {
+          "path": "sympy/polys/numberfields/primes.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        },
+        {
+          "path": "sympy/polys/numberfields/tests/test_basis.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        },
+        {
+          "path": "sympy/polys/numberfields/tests/test_primes.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-7944",
+      "no_op": false,
+      "n_visible_lines_changed": 27,
+      "files": [
+        {
+          "path": "lib/matplotlib/axes/_axes.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 27
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-25074",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "sympy/physics/quantum/operatorordering.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        },
+        {
+          "path": "sympy/physics/quantum/tests/test_operatorordering.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-10206",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "lib/matplotlib/axis.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        },
+        {
+          "path": "lib/matplotlib/dates.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "lib/matplotlib/tests/test_units.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-13280",
+      "no_op": false,
+      "n_visible_lines_changed": 33,
+      "files": [
+        {
+          "path": "sklearn/tests/test_naive_bayes.py",
+          "n_sections": 5,
+          "status": "renamed",
+          "visible_lines_changed": 30
+        },
+        {
+          "path": "sklearn/naive_bayes.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-5450",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "astropy/io/ascii/ecsv.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-20912",
+      "no_op": false,
+      "n_visible_lines_changed": 31,
+      "files": [
+        {
+          "path": "sklearn/preprocessing/_encoders.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 9
+        },
+        {
+          "path": "sklearn/utils/estimator_checks.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 16
+        },
+        {
+          "path": "sklearn/preprocessing/tests/test_encoders.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-9169",
+      "no_op": false,
+      "n_visible_lines_changed": 2,
+      "files": [
+        {
+          "path": "lib/matplotlib/backends/backend_qt5.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-9051",
+      "no_op": false,
+      "n_visible_lines_changed": 17,
+      "files": [
+        {
+          "path": "sklearn/utils/estimator_checks.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 17
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-654",
+      "no_op": false,
+      "n_visible_lines_changed": 7,
+      "files": [
+        {
+          "path": "astropy/table/table.py",
+          "n_sections": 1,
+          "status": "parse_failed",
+          "detail": "Missing parentheses in call to 'print'. Did you mean print(...)? (<unknown>, line 264)"
+        },
+        {
+          "path": "astropy/table/tests/test_table.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-1620",
+      "no_op": false,
+      "n_visible_lines_changed": 23,
+      "files": [
+        {
+          "path": "sympy/integrals/deltafunctions.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 16
+        },
+        {
+          "path": "sympy/integrals/tests/test_deltafunctions.py",
+          "n_sections": 3,
+          "status": "fetch_failed"
+        },
+        {
+          "path": "sympy/integrals/tests/test_integrals.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/functions/special/delta_functions.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-4775",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "ci/min_deps_check.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 89"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-2659",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/color/colormaps_reference.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-5311",
+      "no_op": false,
+      "n_visible_lines_changed": 4,
+      "files": [
+        {
+          "path": "xarray/core/dataset.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        },
+        {
+          "path": "xarray/core/variable.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-22113",
+      "no_op": false,
+      "n_visible_lines_changed": 18,
+      "files": [
+        {
+          "path": "sympy/core/relational.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        },
+        {
+          "path": "sympy/vector/tests/test_vector.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        },
+        {
+          "path": "sympy/vector/vector.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/core/tests/test_relational.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-22870",
+      "no_op": false,
+      "n_visible_lines_changed": 14,
+      "files": [
+        {
+          "path": "sympy/core/expr.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sympy/core/power.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        },
+        {
+          "path": "sympy/functions/elementary/exponential.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        },
+        {
+          "path": "sympy/series/tests/test_series.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-20794",
+      "no_op": false,
+      "n_visible_lines_changed": 41,
+      "files": [
+        {
+          "path": "sympy/printing/str.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/printing/tests/test_str.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        },
+        {
+          "path": "sympy/utilities/matchpy_connector.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 18
+        },
+        {
+          "path": "sympy/utilities/tests/test_matchpy_connector.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 15
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-11480",
+      "no_op": false,
+      "n_visible_lines_changed": 2,
+      "files": [
+        {
+          "path": "astropy/units/cds.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "astropy/units/format/cds.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-8954",
+      "no_op": false,
+      "n_visible_lines_changed": 4,
+      "files": [
+        {
+          "path": "lib/matplotlib/tests/test_collections.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "lib/matplotlib/collections.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-14898",
+      "no_op": false,
+      "n_visible_lines_changed": 48,
+      "files": [
+        {
+          "path": "sympy/integrals/prde.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 22
+        },
+        {
+          "path": "sympy/integrals/rde.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 14
+        },
+        {
+          "path": "sympy/integrals/risch.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sympy/integrals/tests/test_risch.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        },
+        {
+          "path": "sympy/integrals/tests/test_integrals.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-12915",
+      "no_op": false,
+      "n_visible_lines_changed": 4,
+      "files": [
+        {
+          "path": "sklearn/calibration.py",
+          "n_sections": 1,
+          "status": "v2_failed",
+          "detail": "renamed names not clean locals in output: ['elem_1', 'item_1', 'val_1', 'var_1']"
+        },
+        {
+          "path": "sklearn/ensemble/weight_boosting.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sklearn/neural_network/_base.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "pytest-dev__pytest-10678",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "src/_pytest/capture.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-4685",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/pylab_examples/barchart_demo2.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-24456",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "examples/miscellaneous/plot_partial_dependence_visualization_api.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "examples/release_highlights/plot_release_highlights_0_22_0.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "examples/release_highlights/plot_release_highlights_0_23_0.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "examples/release_highlights/plot_release_highlights_0_24_0.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-8860",
+      "no_op": false,
+      "n_visible_lines_changed": 8,
+      "files": [
+        {
+          "path": "sympy/core/assumptions.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 173"
+        },
+        {
+          "path": "sympy/core/numbers.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 14"
+        },
+        {
+          "path": "sympy/core/tests/test_assumptions.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        },
+        {
+          "path": "sympy/core/expr.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-8365",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "xarray/namedarray/core.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/tests/test_namedarray.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-11195",
+      "no_op": false,
+      "n_visible_lines_changed": 48,
+      "files": [
+        {
+          "path": "sympy/holonomic/tests/test_holonomic.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 48
+        }
+      ]
+    },
+    {
+      "pr_id": "psf__requests-1487",
+      "no_op": false,
+      "n_visible_lines_changed": 40,
+      "files": [
+        {
+          "path": "test_requests.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 40
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-2809",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "xarray/backends/api.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/core/groupby.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/core/utils.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/tests/test_dataarray.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/tutorial.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-19228",
+      "no_op": false,
+      "n_visible_lines_changed": 38,
+      "files": [
+        {
+          "path": "sympy/matrices/dense.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/matrices/immutable.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 26
+        },
+        {
+          "path": "sympy/matrices/matrices.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/printing/latex.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/matrices/expressions/tests/test_matexpr.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/matrices/tests/test_immutable.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 10
+        },
+        {
+          "path": "sympy/physics/quantum/tests/test_tensorproduct.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-21501",
+      "no_op": false,
+      "n_visible_lines_changed": 38,
+      "files": [
+        {
+          "path": "sympy/polys/matrices/dense.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 38
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-8264",
+      "no_op": false,
+      "n_visible_lines_changed": 31,
+      "files": [
+        {
+          "path": "sympy/physics/quantum/operator.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 31
+        },
+        {
+          "path": "sympy/physics/quantum/tests/test_operator.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-18278",
+      "no_op": false,
+      "n_visible_lines_changed": 2,
+      "files": [
+        {
+          "path": "sklearn/manifold/_mds.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sklearn/manifold/tests/test_mds.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-1513",
+      "no_op": false,
+      "n_visible_lines_changed": 4,
+      "files": [
+        {
+          "path": "sympy/physics/paulialgebra.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sympy/physics/tests/test_paulialgebra.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-5569",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "astropy/visualization/mpl_style.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-10006",
+      "no_op": false,
+      "n_visible_lines_changed": 5,
+      "files": [
+        {
+          "path": "xarray/core/dataset.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        },
+        {
+          "path": "xarray/core/dtypes.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-18467",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/matrices/matrices.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-3985",
+      "no_op": false,
+      "n_visible_lines_changed": 3,
+      "files": [
+        {
+          "path": "examples/animation/animate_decay.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        },
+        {
+          "path": "lib/matplotlib/widgets.py",
+          "n_sections": 2,
+          "status": "v2_failed",
+          "detail": "context line differs between states at 712"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-3030",
+      "no_op": false,
+      "n_visible_lines_changed": 45,
+      "files": [
+        {
+          "path": "sklearn/linear_model/tests/test_least_angle.py",
+          "n_sections": 4,
+          "status": "renamed",
+          "visible_lines_changed": 37
+        },
+        {
+          "path": "sklearn/linear_model/least_angle.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        },
+        {
+          "path": "sklearn/linear_model/coordinate_descent.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-23976",
+      "no_op": false,
+      "n_visible_lines_changed": 18,
+      "files": [
+        {
+          "path": "sympy/utilities/lambdify.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 10
+        },
+        {
+          "path": "sympy/utilities/tests/test_lambdify.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-2246",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "sympy/interactive/tests/test_ipythonprinting.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        },
+        {
+          "path": "sympy/geometry/ellipse.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-15936",
+      "no_op": false,
+      "n_visible_lines_changed": 1,
+      "files": [
+        {
+          "path": "sympy/core/numbers.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/printing/latex.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 1
+        }
+      ]
+    },
+    {
+      "pr_id": "django__django-9635",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "django/conf/locale/hu/formats.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-17499",
+      "no_op": false,
+      "n_visible_lines_changed": 13,
+      "files": [
+        {
+          "path": "lib/matplotlib/axes/_axes.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        },
+        {
+          "path": "lib/matplotlib/tests/test_axes.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-9002",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "lib/matplotlib/backends/backend_qt5.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "lib/matplotlib/backends/backend_qt5agg.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-11180",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/holonomic/holonomic.py",
+          "n_sections": 1,
+          "status": "v2_failed",
+          "detail": "renamed names not clean locals in output: ['elem_1', 'entry_1', 'item_1', 'node_1', 'token_1', 'val_1', 'var_1']"
+        },
+        {
+          "path": "sympy/holonomic/numerical.py",
+          "n_sections": 1,
+          "status": "fetch_failed"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-25246",
+      "no_op": false,
+      "n_visible_lines_changed": 2,
+      "files": [
+        {
+          "path": "sympy/assumptions/ask.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "sympy/assumptions/tests/test_query.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-582",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "lib/matplotlib/image.py",
+          "n_sections": 2,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 1120"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-22897",
+      "no_op": false,
+      "n_visible_lines_changed": 27,
+      "files": [
+        {
+          "path": "sympy/matrices/expressions/tests/test_derivatives.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sympy/tensor/array/expressions/conv_array_to_matrix.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 15
+        },
+        {
+          "path": "sympy/tensor/array/expressions/tests/test_convert_array_to_matrix.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-13017",
+      "no_op": false,
+      "n_visible_lines_changed": 10,
+      "files": [
+        {
+          "path": "sympy/solvers/solveset.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        },
+        {
+          "path": "sympy/solvers/tests/test_solveset.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-15849",
+      "no_op": false,
+      "n_visible_lines_changed": 37,
+      "files": [
+        {
+          "path": "sympy/physics/vector/printing.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 21
+        },
+        {
+          "path": "sympy/physics/vector/tests/test_printing.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 16
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-10037",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "sympy/physics/mechanics/rigidbody.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "sympy/physics/mechanics/tests/test_rigidbody.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-542",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/polys/polytools.py",
+          "n_sections": 2,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 4847"
+        },
+        {
+          "path": "sympy/polys/tests/test_polytools.py",
+          "n_sections": 2,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 1880"
+        },
+        {
+          "path": "sympy/simplify/tests/test_simplify.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 444"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-20280",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/printing/ccode.py",
+          "n_sections": 2,
+          "status": "fetch_failed"
+        },
+        {
+          "path": "sympy/printing/cxxcode.py",
+          "n_sections": 2,
+          "status": "fetch_failed"
+        },
+        {
+          "path": "sympy/printing/fcode.py",
+          "n_sections": 2,
+          "status": "fetch_failed"
+        },
+        {
+          "path": "sympy/printing/tests/test_c.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/printing/tests/test_cxx.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/printing/tests/test_fortran.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/testing/runtests.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        }
+      ]
+    },
+    {
+      "pr_id": "pytest-dev__pytest-6802",
+      "no_op": false,
+      "n_visible_lines_changed": 21,
+      "files": [
+        {
+          "path": "src/_pytest/pytester.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 18
+        },
+        {
+          "path": "testing/test_pytester.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-416",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/utilities/iterables.py",
+          "n_sections": 1,
+          "status": "parse_failed",
+          "detail": "Missing parentheses in call to 'print'. Did you mean print(...)? (<unknown>, line 224)"
+        },
+        {
+          "path": "sympy/utilities/tests/test_iterables.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-9335",
+      "no_op": false,
+      "n_visible_lines_changed": 2,
+      "files": [
+        {
+          "path": "sympy/utilities/lambdify.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-23372",
+      "no_op": false,
+      "n_visible_lines_changed": 1,
+      "files": [
+        {
+          "path": "sympy/physics/vector/tests/test_vector.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sympy/physics/vector/vector.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 1
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-4614",
+      "no_op": false,
+      "n_visible_lines_changed": 7,
+      "files": [
+        {
+          "path": "astropy/wcs/tests/test_wcs.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 7
+        }
+      ]
+    },
+    {
+      "pr_id": "psf__requests-709",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "requests/defaults.py",
+          "n_sections": 2,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "pylint-dev__pylint-1059",
+      "no_op": false,
+      "n_visible_lines_changed": 2,
+      "files": [
+        {
+          "path": "pylint/test/functional/unused_variable.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "pylint/checkers/variables.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-28677",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "galleries/examples/subplots_axes_and_figures/axhspan_demo.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-12131",
+      "no_op": false,
+      "n_visible_lines_changed": 2,
+      "files": [
+        {
+          "path": "lib/matplotlib/axes/_subplots.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "lib/matplotlib/tests/test_axes.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-16762",
+      "no_op": false,
+      "n_visible_lines_changed": 7,
+      "files": [
+        {
+          "path": "sympy/core/add.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "sympy/core/tests/test_power.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-19684",
+      "no_op": false,
+      "n_visible_lines_changed": 56,
+      "files": [
+        {
+          "path": "sympy/physics/vector/printing.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 39
+        },
+        {
+          "path": "sympy/physics/vector/tests/test_printing.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 17
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-27763",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sympy/parsing/sympy_parser.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-18153",
+      "no_op": false,
+      "n_visible_lines_changed": 5,
+      "files": [
+        {
+          "path": "sympy/integrals/heurisch.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-25025",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sklearn/metrics/_classification.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "sklearn/tests/test_public_functions.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-3576",
+      "no_op": false,
+      "n_visible_lines_changed": 1,
+      "files": [
+        {
+          "path": "xarray/core/dataset.py",
+          "n_sections": 2,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        },
+        {
+          "path": "xarray/core/dataarray.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 1
+        },
+        {
+          "path": "xarray/core/groupby.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-14985",
+      "no_op": false,
+      "n_visible_lines_changed": 78,
+      "files": [
+        {
+          "path": "sklearn/cluster/k_means_.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 78
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-3132",
+      "no_op": false,
+      "n_visible_lines_changed": 4,
+      "files": [
+        {
+          "path": "properties/test_encode_decode.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "xarray/core/duck_array_ops.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "xarray/tests/test_duck_array_ops.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 431"
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-19325",
+      "no_op": false,
+      "n_visible_lines_changed": 27,
+      "files": [
+        {
+          "path": "sklearn/metrics/pairwise.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 2
+        },
+        {
+          "path": "sklearn/metrics/tests/test_pairwise.py",
+          "n_sections": 2,
+          "status": "renamed",
+          "visible_lines_changed": 25
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-1010",
+      "no_op": false,
+      "n_visible_lines_changed": 9,
+      "files": [
+        {
+          "path": "astropy/io/votable/exceptions.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        },
+        {
+          "path": "astropy/io/votable/table.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        },
+        {
+          "path": "astropy/io/votable/converters.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-11537",
+      "no_op": false,
+      "n_visible_lines_changed": 8,
+      "files": [
+        {
+          "path": "sklearn/cluster/hierarchical.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        },
+        {
+          "path": "sklearn/cluster/tests/test_feature_agglomeration.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-17801",
+      "no_op": false,
+      "n_visible_lines_changed": 1,
+      "files": [
+        {
+          "path": "sympy/solvers/solvers.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 1
+        },
+        {
+          "path": "sympy/solvers/tests/test_solvers.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-112",
+      "no_op": false,
+      "n_visible_lines_changed": 5,
+      "files": [
+        {
+          "path": "astropy/tests/helper.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-14323",
+      "no_op": false,
+      "n_visible_lines_changed": 4,
+      "files": [
+        {
+          "path": "sklearn/cluster/k_means_.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        },
+        {
+          "path": "sklearn/cluster/tests/test_k_means.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 4
+        }
+      ]
+    },
+    {
+      "pr_id": "psf__requests-2821",
+      "no_op": false,
+      "n_visible_lines_changed": 8,
+      "files": [
+        {
+          "path": "test_requests.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-23162",
+      "no_op": false,
+      "n_visible_lines_changed": 22,
+      "files": [
+        {
+          "path": "sympy/core/function.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 22
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-7865",
+      "no_op": false,
+      "n_visible_lines_changed": 6,
+      "files": [
+        {
+          "path": "sympy/sets/sets.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        },
+        {
+          "path": "sympy/sets/tests/test_sets.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        }
+      ]
+    },
+    {
+      "pr_id": "scikit-learn__scikit-learn-23915",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "sklearn/metrics/_classification.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        },
+        {
+          "path": "sklearn/tests/test_docstrings.py",
+          "n_sections": 1,
+          "status": "patch_failed",
+          "detail": "context mismatch at base line 34"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-12761",
+      "no_op": false,
+      "n_visible_lines_changed": 35,
+      "files": [
+        {
+          "path": "lib/matplotlib/axes/_axes.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 3
+        },
+        {
+          "path": "lib/matplotlib/tests/test_axes.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 9
+        },
+        {
+          "path": "lib/matplotlib/tests/test_cbook.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 23
+        }
+      ]
+    },
+    {
+      "pr_id": "pydata__xarray-2260",
+      "no_op": false,
+      "n_visible_lines_changed": 10,
+      "files": [
+        {
+          "path": "xarray/plot/plot.py",
+          "n_sections": 1,
+          "status": "renamed_outside_diff",
+          "visible_lines_changed": 0
+        },
+        {
+          "path": "xarray/tests/test_plot.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 10
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-17357",
+      "no_op": false,
+      "n_visible_lines_changed": 20,
+      "files": [
+        {
+          "path": "sympy/functions/elementary/trigonometric.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 20
+        },
+        {
+          "path": "sympy/functions/elementary/tests/test_trigonometric.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    },
+    {
+      "pr_id": "matplotlib__matplotlib-10031",
+      "no_op": true,
+      "n_visible_lines_changed": 0,
+      "files": [
+        {
+          "path": "lib/matplotlib/legend.py",
+          "n_sections": 2,
+          "status": "v2_failed",
+          "detail": "renamed names not clean locals in output: ['val_1', 'var_1']"
+        }
+      ]
+    },
+    {
+      "pr_id": "astropy__astropy-14437",
+      "no_op": false,
+      "n_visible_lines_changed": 20,
+      "files": [
+        {
+          "path": "astropy/units/format/base.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 5
+        },
+        {
+          "path": "astropy/units/format/latex.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        },
+        {
+          "path": "astropy/units/format/vounit.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 6
+        },
+        {
+          "path": "astropy/units/format/fits.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 9
+        }
+      ]
+    },
+    {
+      "pr_id": "sympy__sympy-17462",
+      "no_op": false,
+      "n_visible_lines_changed": 8,
+      "files": [
+        {
+          "path": "sympy/core/power.py",
+          "n_sections": 1,
+          "status": "renamed",
+          "visible_lines_changed": 8
+        },
+        {
+          "path": "sympy/core/tests/test_power.py",
+          "n_sections": 1,
+          "status": "no_eligible_locals"
+        }
+      ]
+    }
+  ]
+}

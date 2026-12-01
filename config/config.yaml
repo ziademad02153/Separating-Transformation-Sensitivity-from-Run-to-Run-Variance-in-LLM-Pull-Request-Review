@@ -1,0 +1,42 @@
+# config.yaml — Main Experiment Configuration
+server:
+  url: "http://10.11.3.181:11434"
+  timeout_seconds: 180
+  max_retries: 2
+  retry_backoff_seconds: 3
+
+dataset:
+  path: "SWRench/data/swr_datasets_d5c5.jsonl"
+  pilot_sample_size: 30
+  full_sample_size: 200
+  random_seed: 42
+
+execution:
+  temperatures:
+    - 0.0
+    - 0.7
+  seeds:
+    - 101
+    - 102
+    - 103
+    - 104
+    - 105
+  k_runs: 5
+  num_ctx: 8192
+  num_predict_default: 2048
+  num_predict_reasoning: 4096
+
+analysis:
+  sesoi: 0.05               # 5 percentage points minimum effect of interest
+  confidence_level: 0.95
+  bootstrap_reps: 10000
+
+gates:
+  g1_parse_ok_min: 0.98
+  g1_stop_reason_min: 0.99
+  g2_determinism_min: 0.99
+  g3_variant_success_min: 0.90
+  g3_no_op_max: 0.40
+  g4_fp_rate_min: 0.05
+  g4_fp_rate_max: 0.70
+  g5_negative_control_min: 0.60

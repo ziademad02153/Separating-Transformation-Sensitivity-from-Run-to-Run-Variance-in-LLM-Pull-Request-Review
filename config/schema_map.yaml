@@ -1,0 +1,14 @@
+# SWR-Bench Schema Mapping to Internal Fields
+dataset_file: 'SWRench/data/swr_datasets_d5c5.jsonl'
+fields:
+  pr_id: 'instance_id'
+  repo: 'repo'
+  base_commit: 'base_commit'
+  diff_changes: 'changes'
+  label: 'change_introduced'
+  title: 'pr_title'
+  statement: 'pr_statement'
+  created_at: 'created_at'
+clean_criteria:
+  field: 'change_introduced'
+  clean_value: false

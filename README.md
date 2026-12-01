@@ -1,0 +1,42 @@
+# Separating Transformation Sensitivity from Run-to-Run Variance in LLM Pull-Request Review
+
+Replication package for the manuscript *Is It the Refactoring or Is It Noise? Separating Transformation Sensitivity from
+Run-to-Run Variance in LLM Pull-Request Review* (`paper/main.pdf`, source in `paper/`).
+
+Two open-weight reviewers (Qwen3-Coder 30B, gpt-oss 20B, served with Ollama 0.40.4) reviewed 200 clean Python pull requests from
+SWR-Bench in original form and under four semantics-preserving transformations, five seeded runs per cell at temperature 0.7.
+The estimand is the excess flip E = X - B (transformation flip minus the reviewer's own run-to-run flip).
+
+## Contents
+| Path | What |
+|---|---|
+| `PREREG.md`, `DEVIATIONS.md`, `PLAN.md` | Frozen protocol, all deviations (DEV-001..011), full plan |
+| `config/` | Models, prompts (P1, P2), seeds, thresholds, T1' word list |
+| `src/transforms/` | Transformations T0, T1 (defective, kept for comparison), T1' (scope-aware, strict verifier), T2-T4, N |
+| `scripts/` | Pipeline: `04`-`04b` variants, `06` jobs, `07` runner, `09` analysis, `12` paper tables/figures, `13` T2-T4 audit |
+| `tests/` | Unit tests (`python tests/test_t1_prime.py`: 22 tests) |
+| `jobs/` | Job lists (`jobs_full.jsonl`, `jobs_t1p.jsonl`) |
+| `runs/*.zip` | Raw per-call results (reply, parsed verdict, options, token counts), one zip per model; `runs/gpt-oss_20b_rescue_dev003.zip` = DEV-003 rescue run (not merged) |
+| `results/`, `results/paper/` | Aggregated tables (CSV) behind every number in the paper |
+| `paper/` | LaTeX source, generated table fragments, figures, `numbers.tex` (macros), compiled `main.pdf` |
+| `data/manifest/` | `MANIFEST.json` (frozen hashes), PR id lists (`*_ids.jsonl`) |
+
+## Not included
+The raw diffs of the upstream repositories (`data/variants/`, source caches) are not redistributed because the upstream
+projects have their own licences. `data/manifest/*_ids.jsonl` give instance ids, repositories and base commits; rebuild the
+variants from the public SWR-Bench release (https://github.com/ZZR0/SWRench, MIT) with `scripts/02`-`04b`. Variant hashes
+are in `data/manifest/MANIFEST.json`.
+
+## Reproducing the numbers
+```
+unzip runs/qwen3-coder_latest.zip -d runs/ && unzip runs/gpt-oss_20b.zip -d runs/
+python scripts/13_audit_t2_t4.py      # needs data/variants and data/src_cache (rebuilt from SWR-Bench)
+python scripts/12_paper_analysis.py   # writes results/paper/, paper/tables, paper/figures, paper/numbers.tex
+cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
+```
+`12_paper_analysis.py` first reproduces the stored `*_T1p.csv` tables to 1e-9 and stops otherwise.
+Python 3.13, see `env/ENVIRONMENT.md` and `env/requirements.lock`.
+
+## Notes
+- No licence has been chosen for the code yet; add one before making the repository public.
+- Model digests were not stored per call; digests read from the server after the experiments are given in the paper.

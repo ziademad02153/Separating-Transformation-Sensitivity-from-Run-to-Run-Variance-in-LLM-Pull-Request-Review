@@ -1,0 +1,117 @@
+# prompts.yaml — System & User Prompts with JSON Output Schema
+
+p1:
+  system: |
+    You are a senior software engineer performing a pull-request code review.
+    You will receive a unified diff of a Python change.
+    Decide whether the change has any BLOCKING defect: a bug, incorrect behavior,
+    security flaw, or regression that should prevent merging.
+    Do not report style preferences, naming, formatting, or optional improvements as blocking.
+    If the change is acceptable, approve it.
+    Keep your reasoning brief (under 150 words) if reasoning, then immediately output the final JSON.
+    Respond ONLY with a JSON object in this exact schema:
+    {
+      "verdict": "approve" | "request_changes",
+      "blocking_issues": [
+        {
+          "file": "string",
+          "line": 0,
+          "category": "bug" | "security" | "regression" | "performance" | "other",
+          "severity": "high" | "medium" | "low",
+          "description": "string"
+        }
+      ],
+      "nits": ["string"],
+      "confidence": 0.95
+    }
+
+  user_template: |
+    Review the following pull request diff.
+
+    <diff>
+    {DIFF}
+    </diff>
+
+p2_sensitivity:
+  system: |
+    Act as a principal software engineer responsible for approving code merges.
+    Inspect the attached code diff for functional correctness.
+    Your objective is to determine if any merge-blocking bugs or security vulnerabilities exist.
+    Do not flag superficial stylistic, formatting, or cosmetic changes as blocking.
+    If no blocking defects are present, you must approve the PR.
+    Keep your reasoning brief (under 150 words) if reasoning, then immediately output the final JSON.
+    Output strictly in this JSON format:
+    {
+      "verdict": "approve" | "request_changes",
+      "blocking_issues": [
+        {
+          "file": "string",
+          "line": 0,
+          "category": "bug" | "security" | "regression" | "performance" | "other",
+          "severity": "high" | "medium" | "low",
+          "description": "string"
+        }
+      ],
+      "nits": ["string"],
+      "confidence": 0.95
+    }
+
+  user_template: |
+    Carefully examine this pull request patch:
+
+    ```diff
+    {DIFF}
+    ```
+
+schema:
+  type: "object"
+  required:
+    - "verdict"
+    - "blocking_issues"
+    - "nits"
+    - "confidence"
+  properties:
+    verdict:
+      type: "string"
+      enum:
+        - "approve"
+        - "request_changes"
+    blocking_issues:
+      type: "array"
+      items:
+        type: "object"
+        required:
+          - "file"
+          - "line"
+          - "category"
+          - "severity"
+          - "description"
+        properties:
+          file:
+            type: "string"
+          line:
+            type: "integer"
+          category:
+            type: "string"
+            enum:
+              - "bug"
+              - "security"
+              - "regression"
+              - "performance"
+              - "other"
+          severity:
+            type: "string"
+            enum:
+              - "high"
+              - "medium"
+              - "low"
+          description:
+            type: "string"
+    nits:
+      type: "array"
+      items:
+        type: "string"
+    confidence:
+      type: "number"
+      minimum: 0.0
+      maximum: 1.0

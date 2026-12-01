@@ -1,0 +1,3 @@
+model,n_prs,same_y
+qwen3-coder:latest,50,0.96
+gpt-oss:20b,41,0.7560975609756098

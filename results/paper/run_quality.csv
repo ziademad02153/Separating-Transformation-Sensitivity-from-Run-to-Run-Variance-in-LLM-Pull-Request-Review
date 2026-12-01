@@ -1,0 +1,5 @@
+model,tau,n,parse_ok,length,inconsistent,missing_files
+qwen3-coder:latest,0.7,5000,0.999,0,0,0
+qwen3-coder:latest,0.0,1100,1.0,0,0,0
+gpt-oss:20b,0.7,5000,0.9676,158,0,0
+gpt-oss:20b,0.0,1100,0.8381818181818181,178,0,0

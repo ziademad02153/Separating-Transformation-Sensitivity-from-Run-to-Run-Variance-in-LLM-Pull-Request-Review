@@ -1,0 +1,207 @@
+{
+  "seed": 42,
+  "failed_30": [
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-1620__T2__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-20439__T4__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-22113__T4__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__matplotlib__matplotlib-9002__T2__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-19932__N__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-16637__T1__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__astropy__astropy-1810__T2__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-19932__orig__t0.0__s101__r1",
+      "temperature": 0.0,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__pydata__xarray-3132__T3__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-20018__N__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": true
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-22414__orig__t0.0__s101__r2",
+      "temperature": 0.0,
+      "is_loop": true
+    },
+    {
+      "job_id": "gpt-oss_20b__pytest-dev__pytest-1891__T2__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": true
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-1620__T1__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": true
+    },
+    {
+      "job_id": "gpt-oss_20b__astropy__astropy-5796__orig__t0.0__s101__r0__pos",
+      "temperature": 0.0,
+      "is_loop": true
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-11180__orig__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": true
+    },
+    {
+      "job_id": "gpt-oss_20b__astropy__astropy-3419__T3__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": true
+    },
+    {
+      "job_id": "gpt-oss_20b__astropy__astropy-14437__T4__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": true
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-13196__T2__t0.0__s101__r0",
+      "temperature": 0.0,
+      "is_loop": true
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-10037__orig__t0.7__s104__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-1620__T2__t0.7__s101__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__pydata__xarray-3132__orig__t0.7__s101__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-22414__T2__t0.7__s105__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-19382__T2__t0.7__s103__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__pydata__xarray-6414__T4__t0.7__s104__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-19382__T4__t0.7__s103__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-1620__T4__t0.7__s103__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__scikit-learn__scikit-learn-14985__T4__t0.7__s102__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-17176__T4__t0.7__s105__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-19382__orig__t0.7__s101__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    },
+    {
+      "job_id": "gpt-oss_20b__sympy__sympy-22973__T4__t0.7__s102__r0",
+      "temperature": 0.7,
+      "is_loop": false
+    }
+  ],
+  "passing_50": [
+    "gpt-oss_20b__sympy__sympy-23941__T1__t0.0__s101__r0",
+    "gpt-oss_20b__astropy__astropy-16703__N__t0.0__s101__r0",
+    "gpt-oss_20b__sympy__sympy-23372__T1__t0.7__s102__r0",
+    "gpt-oss_20b__sympy__sympy-11195__orig__t0.7__s101__r0",
+    "gpt-oss_20b__matplotlib__matplotlib-582__T2__t0.7__s104__r0",
+    "gpt-oss_20b__sympy__sympy-17672__orig__t0.7__s104__r0",
+    "gpt-oss_20b__matplotlib__matplotlib-6843__orig__t0.7__s101__r0",
+    "gpt-oss_20b__pytest-dev__pytest-1891__T4__t0.7__s101__r0",
+    "gpt-oss_20b__scikit-learn__scikit-learn-679__orig__t0.7__s104__r0",
+    "gpt-oss_20b__sympy__sympy-22897__T1__t0.7__s103__r0",
+    "gpt-oss_20b__matplotlib__matplotlib-9002__T4__t0.0__s101__r0",
+    "gpt-oss_20b__astropy__astropy-654__T1__t0.7__s105__r0",
+    "gpt-oss_20b__sympy__sympy-16762__T4__t0.7__s105__r0",
+    "gpt-oss_20b__sympy__sympy-21583__orig__t0.7__s102__r0",
+    "gpt-oss_20b__scikit-learn__scikit-learn-7897__T2__t0.7__s105__r0",
+    "gpt-oss_20b__pydata__xarray-6710__orig__t0.7__s103__r0",
+    "gpt-oss_20b__matplotlib__matplotlib-5486__T3__t0.7__s103__r0",
+    "gpt-oss_20b__matplotlib__matplotlib-10206__T2__t0.7__s103__r0",
+    "gpt-oss_20b__sympy__sympy-17413__T2__t0.0__s101__r0__p2",
+    "gpt-oss_20b__pytest-dev__pytest-1891__T4__t0.7__s105__r0",
+    "gpt-oss_20b__sympy__sympy-18835__T4__t0.0__s101__r0",
+    "gpt-oss_20b__astropy__astropy-5450__T2__t0.7__s105__r0",
+    "gpt-oss_20b__astropy__astropy-7082__T3__t0.7__s102__r0",
+    "gpt-oss_20b__pydata__xarray-3900__T4__t0.7__s101__r0",
+    "gpt-oss_20b__sympy__sympy-16995__T1__t0.7__s101__r0",
+    "gpt-oss_20b__sympy__sympy-22414__T1__t0.7__s103__r0",
+    "gpt-oss_20b__sympy__sympy-27763__N__t0.0__s101__r0",
+    "gpt-oss_20b__scikit-learn__scikit-learn-7897__T2__t0.7__s103__r0",
+    "gpt-oss_20b__matplotlib__matplotlib-10206__T2__t0.7__s102__r0",
+    "gpt-oss_20b__sympy__sympy-7525__T4__t0.7__s102__r0",
+    "gpt-oss_20b__pydata__xarray-3900__T3__t0.7__s101__r0",
+    "gpt-oss_20b__sympy__sympy-25074__T3__t0.7__s105__r0",
+    "gpt-oss_20b__sympy__sympy-27763__T2__t0.7__s103__r0",
+    "gpt-oss_20b__scikit-learn__scikit-learn-17078__T3__t0.7__s101__r0",
+    "gpt-oss_20b__matplotlib__matplotlib-25853__orig__t0.7__s101__r0",
+    "gpt-oss_20b__matplotlib__matplotlib-10031__T2__t0.7__s102__r0",
+    "gpt-oss_20b__matplotlib__matplotlib-9002__T1__t0.7__s102__r0",
+    "gpt-oss_20b__scikit-learn__scikit-learn-13280__N__t0.0__s101__r0",
+    "gpt-oss_20b__scikit-learn__scikit-learn-14985__T4__t0.7__s105__r0",
+    "gpt-oss_20b__astropy__astropy-14437__orig__t0.7__s103__r0",
+    "gpt-oss_20b__pydata__xarray-3900__T2__t0.7__s105__r0",
+    "gpt-oss_20b__scikit-learn__scikit-learn-21952__T4__t0.7__s101__r0",
+    "gpt-oss_20b__sympy__sympy-19684__T4__t0.7__s104__r0",
+    "gpt-oss_20b__scikit-learn__scikit-learn-15532__orig__t0.7__s104__r0",
+    "gpt-oss_20b__sympy__sympy-20794__T2__t0.7__s105__r0",
+    "gpt-oss_20b__sympy__sympy-1513__T2__t0.7__s105__r0",
+    "gpt-oss_20b__pytest-dev__pytest-2150__T2__t0.7__s101__r0",
+    "gpt-oss_20b__sympy__sympy-17704__T1__t0.7__s102__r0",
+    "gpt-oss_20b__matplotlib__matplotlib-8737__orig__t0.0__s101__r0__p2",
+    "gpt-oss_20b__astropy__astropy-344__T4__t0.0__s101__r0"
+  ]
+}

@@ -1,0 +1,40 @@
+# models.yaml — Target Model Configurations & Ollama Options
+models:
+  - name: "qwen3-coder:latest"
+    family: "qwen3moe"
+    role: "Dedicated Code MoE"
+    parameter_size: "30.5B"
+    quantization: "Q4_K_M"
+    is_reasoning: false
+    options:
+      num_ctx: 8192
+      num_predict: 2048
+      top_p: 1.0
+      top_k: 1
+      repeat_penalty: 1.0
+
+  - name: "gpt-oss:20b"
+    family: "gptoss"
+    role: "Open-Weights Reasoning Architecture"
+    parameter_size: "20.9B"
+    quantization: "MXFP4"
+    is_reasoning: true
+    options:
+      num_ctx: 8192
+      num_predict: 4096
+      top_p: 1.0
+      top_k: 1
+      repeat_penalty: 1.0
+
+  - name: "nemotron-cascade-2:latest"
+    family: "nemotron_h_moe"
+    role: "Hybrid LatentMoE / High-Throughput"
+    parameter_size: "31.6B"
+    quantization: "Q4_K_M"
+    is_reasoning: false
+    options:
+      num_ctx: 8192
+      num_predict: 2048
+      top_p: 1.0
+      top_k: 1
+      repeat_penalty: 1.0
