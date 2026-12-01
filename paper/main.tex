@@ -59,10 +59,10 @@
 
 % ============================================================================ ABSTRACT
 \begin{abstract}
-\noindent\textbf{Context.} LLM reviewers can block pull-request merges, yet verdicts vary through stochastic decoding and through edits that leave behaviour unchanged; testing only the second cannot separate transformation effects from identical-input noise.
+\noindent\textbf{Context.} LLM reviewers can block pull-request merges, yet their verdicts vary both with stochastic decoding and with behaviour-preserving edits; studying only the edits confounds the two.
 \textbf{Objective.} We estimate how far semantics-preserving transformations move verdicts \emph{beyond a reviewer's own run-to-run noise floor}.
-\textbf{Method.} In a study with a protocol committed before data collection (self-timestamped, with post hoc changes), two open-weight reviewers (Qwen3-Coder 30B, gpt-oss 20B) reviewed \V{nprs} clean Python pull requests from SWR-Bench across original diffs and four transformations, with five seeded runs per cell at temperature 0.7. The estimand is excess flip $E=X-B$, analysed using cluster-bootstrap and Monte Carlo within-PR permutation tests, Holm correction and a 5-point smallest effect of interest.
-\textbf{Results.} Identical inputs flip gpt-oss verdicts in \V{BgptossTwoZerob}\% of pairs versus \V{Bqwencoder}\% for Qwen3-Coder. For Qwen3-Coder, identifier anonymisation ($+\Qa{TOnep}{E}\pp$) and comment stripping ($+\Qa{TThree}{E}\pp$) raise flips, mostly towards blocking, with a dose--response relation; no lower confidence limit exceeds 5 points, and the renaming effect concentrates in about 15\% of applied PRs (22 of 146; 118 show zero excess flip). gpt-oss shows no significant bootstrap shift, although $E$ is attenuated for noisy reviewers; its reformatting result is significant only under permutation and disappears on verified variants. An unverified earlier renamer overstated the effect by 6.7 and 7.8 points on shared PRs.
+\textbf{Method.} In a study with a protocol committed to git before data collection (self-timestamped, with post hoc changes), two open-weight reviewers (Qwen3-Coder 30B, gpt-oss 20B) reviewed \V{nprs} clean Python SWR-Bench pull requests, original and under four transformations, with five seeded runs per cell at temperature 0.7. The estimand is excess flip $E=X-B$, analysed with cluster bootstrap, permutation tests, Holm correction and a 5-point smallest effect of interest.
+\textbf{Results.} Identical inputs flip gpt-oss verdicts in \V{BgptossTwoZerob}\% of pairs, Qwen3-Coder's in \V{Bqwencoder}\%. For Qwen3-Coder, identifier anonymisation ($+\Qa{TOnep}{E}\pp$) and comment stripping ($+\Qa{TThree}{E}\pp$) raise flips, mostly towards blocking, with a dose--response relation; no lower confidence limit exceeds 5 points, and the renaming effect concentrates in about 15\% of applied PRs (22 of 146). gpt-oss shows no significant bootstrap shift, although $E$ is attenuated for noisy reviewers; its reformatting effect appears only under permutation and vanishes on verified variants. Qwen3-Coder separates clean from fault-injected diffs poorly (17.0\% vs.\ 33.5\% blocking at temperature 0), so results concern verdict stability, not correctness. An unverified earlier renamer overstated the effect by 6.7--7.8 points on shared PRs.
 \textbf{Conclusions.} Robustness studies should report the noise floor, verify transformations on complete files, note effect concentration, and read $E$ together with a distributional measure.
 \end{abstract}
 \noindent\textbf{Keywords:} LLM code review; pull requests; metamorphic testing; semantics-preserving transformations;
@@ -118,7 +118,7 @@ RQ5 & Which transformation type is most disruptive? & H4 (exploratory): effects 
 \begin{enumerate}[leftmargin=*]
 \item A paired design and estimand, the excess flip $E=X-B$, that separates transformation sensitivity from run-to-run variance, together with an analysis of what $E$ does and does not measure (structural attenuation $1-2p_o$ under high noise, Monte Carlo permutation tests against the sharp null, and cross-fitted strata with a no-op control).
 \item A scope-aware, strictly verified renaming transformer (\Tp), a post-hoc full-file AST audit of T2--T4, and a documented comparison against the unverified predecessor showing that weak fragment checks overstated the renaming effect by 6.7 and 7.8 points on shared PRs.
-\item A public replication package containing the protocol, a thirteen-entry deviations log, configurations, scripts, verifier tests, and raw run logs.
+\item A public replication package containing the protocol, a fourteen-entry deviations log, configurations, scripts, verifier tests, and raw run logs.
 \item An empirical demonstration on two open-weight reviewers over \V{njobs} calls (including 2\,460 calls with the defective T1 and 100 positive-control runs): baseline noise floors differ six-fold, only Qwen3-Coder shows a statistically significant bootstrap shift (concentrated in 22 of 146 PRs and directed towards blocking), and gpt-oss illustrates how high baseline variance attenuates $E$.
 \end{enumerate}
 \paragraph{Key findings.} (i) The two reviewers' own noise floors differ six-fold (\V{Bqwencoder}\% against \V{BgptossTwoZerob}\% of run pairs). (ii) Qwen3-Coder is moved towards blocking by identifier anonymisation and comment stripping ($+\Qa{TOnep}{E}$ and $+\Qa{TThree}{E}$ points), but the renaming effect sits in 22 of 146 PRs and no lower confidence limit exceeds 5 points. (iii) The excess flip is attenuated for noisy reviewers, so a null result for gpt-oss is not evidence of invariance.\par\smallskip
@@ -674,7 +674,7 @@ descriptive) and the intent hypothesis (comments state what the author meant) fr
 when a shift moves a PR across 0.5. The gpt-oss result should therefore be read as an absence of detected shift, not as a demonstration that the reviewer is invariant; a larger sample of PRs, more runs per PR, or a reviewer
 with a lower noise floor would be needed to decide.
 
-\paragraph{Implications for practice.} (i) Evaluate an LLM reviewer with several runs per PR (a majority vote lowers the noise floor but did not remove the renaming effect; Appendix~\ref{app:review}) and report the proportion of PRs
+\paragraph{Implications for practice.} (i) Evaluate an LLM reviewer with several runs per PR (in an exploratory post hoc check, a majority vote lowered the noise floor but did not remove the renaming effect; Appendix~\ref{app:review}) and report the proportion of PRs
 whose verdict is unstable; the noise floor, not the mean accuracy, tells how much a single verdict can be trusted. (ii) Before
 accepting a robustness claim, ask for the baseline flip rate. (iii) Anonymising identifiers (replacing them with neutral names) or stripping comments before review is
 not neutral for every model; measure before adopting it.
@@ -726,7 +726,7 @@ equality. Model behaviour on a different server, driver or Ollama version may di
 Measured against its own run-to-run variance, the effect of semantics-preserving changes on an LLM reviewer's verdict is model-specific.
 Qwen3-Coder is stable on identical input (3.8\% baseline flips) yet its verdicts move towards blocking when local identifiers are anonymised or
 comments are removed (+7.9 and +7.6 points, Holm $p<0.01$), more so for larger edits; under identifier anonymisation, the effect is concentrated in about 15\% of applied PRs (22 of 146, with 118 PRs showing zero excess flip). Reformatting moves it only marginally ($+1.8$ points, inside the equivalence band, with no directional shift). gpt-oss-20b disagrees with itself on one run pair in five; no transformation shows a significant shift in the planned bootstrap analysis, but $E$ is structurally attenuated for such a noisy reviewer and the
-intervals cannot exclude effects of 5 points, so this is not evidence of invariance. Our first renamer, which looked sound by a
+intervals cannot exclude effects of 5 points, so this is not evidence of invariance. Because Qwen3-Coder blocks only 33.5\% of fault-injected diffs (against 17.0\% of clean ones), these results describe the stability of verdicts, not their correctness. Our first renamer, which looked sound by a
 fragment-level check, overstated the effect by 6.7 and 7.8 points on the PRs both versions changed; verifying transformations on full files and reporting the noise floor are therefore
 methodological requirements for this kind of study. Future work should add models of other sizes and families, rebuild T2--T4 at full-file level,
 validate reviewer output against human judgement, and test the readability and intent explanations directly.
@@ -808,7 +808,8 @@ DEV-009 & GEE covariate standardised (log prompt length, z-score) after a conver
 DEV-010 & T1 found defective; replaced by \Tp\ with a strict verifier; original T1 kept as supplementary (post hoc).\\
 DEV-011 & Full-file audit of T2--T4 and sensitivity analyses; primary analysis unchanged (post hoc).\\
 DEV-012 & Post hoc analyses added before submission (permutation tests, strata, power, context budget, missingness, timeline); a status script that prints flip rates is disclosed and removed; T4 implementation, line counting, and sampling settings documented (post hoc).\\
-DEV-013 & Same-batch re-run of the original and \Tp\ reviews for Qwen3-Coder (146 PRs, 1\,460 calls), written and committed before the first call; reported as a sensitivity analysis (Appendix~\ref{app:review}).\\\bottomrule
+DEV-013 & Same-batch re-run of the original and \Tp\ reviews for Qwen3-Coder (146 PRs, 1\,460 calls), written and committed before the first call; reported as a sensitivity analysis (Appendix~\ref{app:review}).\\
+DEV-014 & Post hoc, exploratory: majority vote over five runs and a repository-cluster bootstrap (Appendix~\ref{app:review}).\\\bottomrule
 \end{longtable}
 
 \section{Additional results}\label{app:more}
@@ -867,15 +868,15 @@ Model & Transf. & Analysis & $n$ & $E$ (pp) [95\% CI] & SESOI\\\midrule\endfirst
 
 
 \section{Additional post hoc analyses}\label{app:review}
-All analyses in this appendix are post hoc (DEV-012), purely descriptive, and reported without multiplicity correction; no individual subgroup result (such as an isolated file-type, PR-era, or multi-section estimate) should be interpreted on its own as confirmatory or causal evidence. Table~\ref{tab:inventory} summarises the provenance of every analysis component across the study. Percentages and points are defined as in the main text.
+All analyses in this appendix are post hoc (DEV-012 to DEV-014), purely descriptive, and reported without multiplicity correction; no individual subgroup result (such as an isolated file-type, PR-era, or multi-section estimate) should be interpreted on its own as confirmatory or causal evidence. Table~\ref{tab:inventory} summarises the provenance of every analysis component across the study. Percentages and points are defined as in the main text.
 
 \paragraph{Same-batch re-run for Qwen3-Coder (DEV-013).}
 The \Tp\ runs were issued after the original runs, so \Tp\ against original is confounded with batch. We therefore re-ran, in one randomly ordered batch (2026-12-01, same server, Ollama 0.40.4, same model digest on every call), 5 original and 5 \Tp\ runs at $\tau=0.7$ for each of the 146 PRs where \Tp\ is applied (1\,460 calls, 1 invalid reply; not part of the calls counted elsewhere in this paper). The protocol of this check was written and committed before the first call (DEV-013), and its result is reported whatever it was. With the new originals and new \Tp\ runs the excess flip is $+7.5$ points (\ci{3.7}{11.8}; $B=2.9\%$, $X=10.4\%$; 16 PRs positive, 126 zero, 4 negative), against $+7.9$ (\ci{4.2}{12.1}) in the primary analysis (Table~\ref{tab:primary}), whose point estimate the re-analysis script reproduces; with the new originals against the old \Tp\ runs it is $+8.1$ (\ci{4.4}{12.3}) and with the old originals against the new \Tp\ runs $+8.1$ (\ci{4.1}{12.4}). The primary estimate therefore does not depend on batch, within the sampling error of this design. The new noise floor is lower (2.9\% against 4.2\%), so some run-to-run variation between sessions exists but does not change the conclusion. The check applies to Qwen3-Coder only; gpt-oss was not re-run.
 
-\paragraph{Majority vote over five runs.}
+\paragraph{Majority vote over five runs (exploratory, DEV-014).}
 A practitioner might take the majority verdict of five runs to remove noise. With the two independent sets of five original runs for Qwen3-Coder (main batch and DEV-013 batch), the majority verdict of the original differs between the two sets in 2.7\% of the 146 \Tp\ PRs, whereas the majority verdicts of the original and of the \Tp\ variant differ in 11.3\% (mean of the two same-batch comparisons): a majority-level excess of $+8.6$ points (\ci{3.8}{13.7}). Majority voting therefore lowers the noise floor but does not remove the effect of identifier anonymisation (\code{scripts/22\_majority\_and\_repo.py}).
 
-\paragraph{Repository clustering.}
+\paragraph{Repository clustering (exploratory, DEV-014).}
 The bootstrap resamples PRs, and 41\% of the PRs come from one repository. Resampling the 8 repositories with applied variants instead gives $+7.9$ (\ci{5.0}{9.5}) for \Tp\ and $+7.6$ (\ci{5.0}{8.8}) for T3 for Qwen3-Coder; with so few clusters this interval is not reliable, so we rely on the PR-level intervals together with the leave-one-repository-out analysis (Section~\ref{sec:controls}).
 
 \paragraph{Exploratory content coding of blocking issues.}

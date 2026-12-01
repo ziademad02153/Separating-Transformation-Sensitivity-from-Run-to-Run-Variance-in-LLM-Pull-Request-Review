@@ -10,7 +10,7 @@ The estimand is the excess flip E = X - B (transformation flip minus the reviewe
 ## Contents
 | Path | What |
 |---|---|
-| `PREREG.md`, `DEVIATIONS.md`, `PLAN.md` | Frozen protocol, all deviations (DEV-001..013), full plan |
+| `PREREG.md`, `DEVIATIONS.md`, `PLAN.md` | Frozen protocol, all deviations (DEV-001..014), full plan |
 | `config/` | Models, prompts (P1, P2), seeds, thresholds, T1' word list |
 | `src/transforms/` | Transformations T0, T1 (defective, kept for comparison), T1' (scope-aware, strict verifier), T2-T4, N |
 | `scripts/` | Pipeline: `04`-`04b` variants, `06` jobs, `07` runner, `09` analysis, `12` paper tables/figures, `13` T2-T4 audit, `14`-`15` post hoc analyses (DEV-012), `16` final audits, `17`+`21` same-batch re-run and its analysis (DEV-013), `18`+`20` content coding of issue reports, `22` majority vote and repository-cluster bootstrap; `results/audit_v2/` holds a content-audit sheet that is coded with an AI assistant under the author's direction and reviewed by the author (single coder, descriptive; DEV-012 addendum) |
