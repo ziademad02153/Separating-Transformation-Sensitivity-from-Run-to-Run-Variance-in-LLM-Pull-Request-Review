@@ -1,0 +1,34 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2.5cm]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=blue!50!black]{hyperref}\usepackage{xcolor}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\pagestyle{empty}
+\begin{document}
+
+\textbf{Ziad Emad Allam}\\
+Business Information Systems, Higher Institute for Computers, Information and Management Technology, Tanta, Egypt\\
+Email: z.e.ziad@xed.aucegypt.edu \quad ORCID: 0009-0008-4323-791X
+
+December 1, 2026
+
+To: The Editors-in-Chief, \emph{Empirical Software Engineering}
+
+\textbf{Subject:} Submission of a research paper -- ``Is It the Refactoring or Is It Noise? Separating Transformation Sensitivity from Run-to-Run Variance in LLM Pull-Request Review''
+
+Dear Editors,
+
+I submit the above manuscript for consideration in \emph{Empirical Software Engineering}.
+
+LLM reviewers are being placed in the pull-request merge decision, so the stability of their verdicts matters. A verdict can change for two different reasons: stochastic decoding, and sensitivity to changes in the code that do not change its behaviour. Studies that report only the second effect cannot tell whether a flip exceeds what the model does on identical input. This paper estimates the \emph{excess flip}, the transformation flip minus the reviewer's own run-to-run flip, in a pre-registered, paired design: two open-weight reviewers, 200 clean Python pull requests from SWR-Bench, four semantics-preserving transformations, five seeded runs per cell (15\,460 calls).
+
+The study contributes (i) the paired estimand and design, (ii) evidence that the two reviewers differ six-fold in their own noise floor and that only one of them is significantly sensitive, with flips directed towards blocking, and (iii) a documented comparison between an unverified and a scope-aware, strictly verified renaming transformer, showing that weak transformation checks overstated the effect two- to six-fold. The manuscript reports its limitations openly, including that the study covers two models, that three of the four transformations were audited only after the fact, and that deviations from the frozen protocol, several of them post hoc, are logged and disclosed.
+
+I believe the topic fits the journal's focus on applied software engineering research with a strong empirical component, and the paper was prepared with reference to the guidelines for empirical studies involving LLMs (model identifiers and configuration, prompts, open models, limitations). The protocol, deviations log, code, per-call results and aggregated tables are publicly available (see the Data availability statement).
+
+\textbf{Originality and ethics.} This manuscript is original, has not been published previously, and is not under consideration elsewhere. It does not re-use previously published material and contains no unpublished material by others. A separate title page contains the author details and the Declarations (funding, competing interests, ethics, data availability, author contributions, and the use of generative AI tools, which is also documented in the Methods section).
+
+Thank you for considering the manuscript.
+
+Sincerely,\\
+Ziad Emad Allam
+\end{document}

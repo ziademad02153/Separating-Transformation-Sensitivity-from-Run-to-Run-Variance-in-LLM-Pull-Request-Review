@@ -421,7 +421,7 @@ def main():
     nfdf.to_csv(OUT / "noise_floor_fp.csv", index=False)
     write_tex("tab_noise", "\n".join(
         f"{SHORT[r.model]} & {r.n_prs} & {pct(r.FP_orig)} [{pct(r.FP_lo)}, {pct(r.FP_hi)}] & "
-        f"{pct(r.B)} [{pct(r.B_lo)}, {pct(r.B_hi)}] & {pct(r.unanimous_prs, 0)}\\% & {pct(r.split_prs, 0)}\\% \\\\"
+        f"{pct(r.B)} [{pct(r.B_lo)}, {pct(r.B_hi)}] & {pct(r.unanimous_prs, 1)}\\% & {pct(r.split_prs, 1)}\\% \\\\"
         for r in nfdf.itertuples()))
     stab = pd.DataFrame(stab_rows)
     stab.to_csv(OUT / "pr_stability.csv", index=False)
@@ -829,7 +829,7 @@ def main():
             xm, xlo, xhi = ci_mean(s.X)
             ax.bar(i - 0.2, 100 * bm, 0.38, color=GREY, label="Baseline $B$ (orig vs orig)" if i == 0 else None,
                    yerr=[[100 * (bm - blo)], [100 * (bhi - bm)]], capsize=2, error_kw={"lw": 0.9})
-            ax.bar(i + 0.2, 100 * xm, 0.38, color=BLUE, label="Transformation $X$ (orig vs variant)" if i == 0 else None,
+            ax.bar(i + 0.2, 100 * xm, 0.38, color=BLUE, hatch="//", edgecolor="white", linewidth=0.4, label="Transformation $X$ (orig vs variant)" if i == 0 else None,
                    yerr=[[100 * (xm - xlo)], [100 * (xhi - xm)]], capsize=2, error_kw={"lw": 0.9})
         ax.set_xticks(xs)
         ax.set_xticklabels([LABEL[c] for c in TR])
@@ -847,7 +847,7 @@ def main():
     for off, m, col in ((-0.17, "qwen3-coder:latest", BLUE), (0.17, "gpt-oss:20b", ORANGE)):
         s = stab[stab.model == m].frac_rc
         h = [np.mean(np.isclose(s, v)) * 100 for v in (0, .2, .4, .6, .8, 1)]
-        ax.bar(np.arange(6) + off, h, 0.34, color=col, label=SHORT[m])
+        ax.bar(np.arange(6) + off, h, 0.34, color=col, label=SHORT[m], hatch=("//" if m == "gpt-oss:20b" else ""), edgecolor="white", linewidth=0.4)
     ax.set_xticks(range(6))
     ax.set_xticklabels(["0/5", "1/5", "2/5", "3/5", "4/5", "5/5"])
     ax.set_xlabel("Original runs (of 5) that block the PR")
