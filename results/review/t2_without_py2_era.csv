@@ -1,0 +1,5 @@
+model,set,n,E,lo,hi
+qwen3-coder:latest,all applied T2 PRs,25,0.055999999999999994,0.0,0.152
+qwen3-coder:latest,created in or after 2016,20,0.05,0.0,0.15
+gpt-oss:20b,all applied T2 PRs,24,0.005000000000000009,-0.05416666666666666,0.07
+gpt-oss:20b,created in or after 2016,19,0.008421052631578954,-0.05684210526315789,0.0805263157894737

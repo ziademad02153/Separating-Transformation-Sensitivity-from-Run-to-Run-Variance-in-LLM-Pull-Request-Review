@@ -13,7 +13,7 @@ The estimand is the excess flip E = X - B (transformation flip minus the reviewe
 | `PREREG.md`, `DEVIATIONS.md`, `PLAN.md` | Frozen protocol, all deviations (DEV-001..011), full plan |
 | `config/` | Models, prompts (P1, P2), seeds, thresholds, T1' word list |
 | `src/transforms/` | Transformations T0, T1 (defective, kept for comparison), T1' (scope-aware, strict verifier), T2-T4, N |
-| `scripts/` | Pipeline: `04`-`04b` variants, `06` jobs, `07` runner, `09` analysis, `12` paper tables/figures, `13` T2-T4 audit, `14` post hoc analyses (DEV-012) |
+| `scripts/` | Pipeline: `04`-`04b` variants, `06` jobs, `07` runner, `09` analysis, `12` paper tables/figures, `13` T2-T4 audit, `14`-`15` post hoc analyses (DEV-012); `results/audit_v2/` holds a content-audit sheet that is prepared but not coded |
 | `tests/` | Unit tests (`python tests/test_t1_prime.py`: 22 tests) |
 | `jobs/` | Job lists (`jobs_full.jsonl`, `jobs_t1p.jsonl`) |
 | `runs/*.zip` | Raw per-call results (reply, parsed verdict, options, token counts), one zip per model; `runs/gpt-oss_20b_rescue_dev003.zip` = DEV-003 rescue run (not merged) |

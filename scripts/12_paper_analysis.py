@@ -176,6 +176,8 @@ def pct(x, d=1):
 
 
 def pfmt(p):
+    if p == 0:
+        return r"$<2{\times}10^{-4}$"
     return "$<$0.001" if p < 0.001 else f"{p:.3f}"
 
 
@@ -230,7 +232,7 @@ def main_table_tex(t, caption_key=None, use_holm=True, use_class=True):
             ph = pfmt(r.p_holm) if use_holm else "--"
             lines.append(
                 f"{mm} & {LABEL[c].replace(chr(39), chr(39))} & {int(r.n_prs)} & {pct(r.mean_B)} & {pct(r.mean_X)} & "
-                f"{pct(r.mean_E)} & [{pct(r.ci_low)}, {pct(r.ci_high)}] & {pfmt(r.p_raw)} & {ph} & {CLS[r['class']]} \\\\")
+                f"{pct(r.mean_E)} & [{pct(r.ci_low)}, {pct(r.ci_high)}] & {pfmt(r.p_raw)} & {ph}" + (f" & {CLS[r['class']]}" if use_class else "") + " \\\\")
         lines.append(r"\midrule" if m == list(MODELS)[0] else "")
     return "\n".join(lines).rstrip("\n")
 

@@ -1,0 +1,17 @@
+model,by,level,runs,invalid,rate
+qwen3-coder:latest,diff length,short,1675,2.0,0.0011940298507462687
+qwen3-coder:latest,diff length,medium,1675,0.0,0.0
+qwen3-coder:latest,diff length,long,1650,3.0,0.0018181818181818182
+qwen3-coder:latest,repository,matplotlib/matplotlib,725,0.0,0.0
+qwen3-coder:latest,repository,other repositories,1225,1.0,0.0008163265306122449
+qwen3-coder:latest,repository,scikit-learn/scikit-learn,1000,0.0,0.0
+qwen3-coder:latest,repository,sympy/sympy,2050,4.0,0.001951219512195122
+qwen3-coder:latest,GEE odds ratio per SD of log diff length,,5000,1.1552087742682111,0.8364193500960069
+gpt-oss:20b,diff length,short,1675,3.0,0.001791044776119403
+gpt-oss:20b,diff length,medium,1675,22.0,0.013134328358208954
+gpt-oss:20b,diff length,long,1650,137.0,0.08303030303030302
+gpt-oss:20b,repository,matplotlib/matplotlib,725,11.0,0.015172413793103448
+gpt-oss:20b,repository,other repositories,1225,17.0,0.013877551020408163
+gpt-oss:20b,repository,scikit-learn/scikit-learn,1000,17.0,0.017
+gpt-oss:20b,repository,sympy/sympy,2050,117.0,0.05707317073170732
+gpt-oss:20b,GEE odds ratio per SD of log diff length,,5000,4.565094913783557,4.518357496592747e-19

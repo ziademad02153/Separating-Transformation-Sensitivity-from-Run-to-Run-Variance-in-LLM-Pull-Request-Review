@@ -47,7 +47,7 @@
 \newcommand{\authorname}{Ziad Emad Allam}
 \newcommand{\authoraffil}{Business Information Systems, Higher Institute for Computers, Information and Management Technology, Tanta, Egypt}
 \newcommand{\authormail}{ORCID: 0009-0008-4323-791X \\ Corresponding author: z.e.ziad@xed.aucegypt.edu}
-\newcommand{\repourl}{\url{https://github.com/ziademad02153/Separating-Transformation-Sensitivity-from-Run-to-Run-Variance-in-LLM-Pull-Request-Review}}
+\newcommand{\repourl}{\href{https://github.com/ziademad02153/Separating-Transformation-Sensitivity-from-Run-to-Run-Variance-in-LLM-Pull-Request-Review}{\nolinkurl{github.com/ziademad02153/}\allowbreak\nolinkurl{Separating-Transformation-Sensitivity-from-Run-to-Run-Variance-in-LLM-Pull-Request-Review}}}
 
 \title{\textbf{Is It the Edit or Is It Noise?\\[2pt]
 \Large Separating Transformation Sensitivity from Run-to-Run Variance\\ in LLM Pull-Request Review}}
@@ -60,20 +60,18 @@
 % ============================================================================ ABSTRACT
 \begin{abstract}
 \noindent\textbf{Context.} Large language models (LLMs) increasingly review pull requests, and their verdict
-(approve or request changes) can block a merge. A verdict can change because of stochastic decoding or because of edits
-that do not alter behaviour; work that reports only the second effect cannot tell whether a flip exceeds what the model does on
-identical input.
+can block a merge. A verdict can change through stochastic decoding or through edits that do not alter behaviour; work reporting only
+the second effect cannot tell whether a flip exceeds what the model does on identical input.
 \textbf{Objective.} We estimate how far semantics-preserving transformations move a reviewer's verdict
 \emph{beyond its own run-to-run noise floor}.
-\textbf{Method.} In a pre-registered study with documented post hoc changes, two open-weight reviewers (Qwen3-Coder 30B, gpt-oss 20B)
+\textbf{Method.} In a pre-registered study (with post hoc changes), two open-weight reviewers (Qwen3-Coder 30B, gpt-oss 20B)
 reviewed \V{nprs} clean Python pull requests from SWR-Bench, in original form and under four transformations, with five seeded runs
-per cell at temperature 0.7. The estimand is the excess flip $E=X-B$, analysed with cluster-bootstrap and exact within-PR permutation
+per cell at temperature 0.7. The estimand is the excess flip $E=X-B$, analysed with cluster-bootstrap and Monte Carlo within-PR permutation
 tests, Holm correction and a 5-point smallest effect of interest.
 \textbf{Results.} Identical inputs flip the verdict of gpt-oss in \V{BgptossTwoZerob}\% of run pairs, against \V{Bqwencoder}\% for
-Qwen3-Coder. For Qwen3-Coder, renaming ($+\Qa{TOnep}{E}\pp$) and comment stripping ($+\Qa{TThree}{E}\pp$) raise flips, mostly towards
-blocking, with a dose--response relation, but no lower confidence limit exceeds the 5-point threshold. gpt-oss shows no significant shift in the
+Qwen3-Coder. For Qwen3-Coder, renaming ($+\Qa{TOnep}{E}\pp$) and comment stripping ($+\Qa{TThree}{E}\pp$) raise flips, mostly towards blocking, with a dose--response relation; no lower confidence limit exceeds the 5-point threshold. gpt-oss shows no significant shift in the
 bootstrap analysis; however, $E$ is structurally insensitive for PRs whose blocking probability is near 0.5, and reformatting reaches
-significance only under the exact test and not on verified variants. An earlier, unverified renamer overstated the renaming effect by 7--8 points
+significance only under the permutation test and not on verified variants. An earlier, unverified renamer overstated the renaming effect by 7--8 points
 on the same PRs.
 \textbf{Conclusions.} Studies of reviewer robustness should report the noise floor, check transformations on complete files,
 and read $E$ together with a distributional measure.
@@ -133,12 +131,12 @@ RQ5 & Which transformation type is most disruptive? & H4 (exploratory): effects 
 \begin{enumerate}[leftmargin=*]
 \item A paired design and estimand, the excess flip $E=X-B$, that separates transformation sensitivity from a reviewer's
  own run-to-run variance, applied here to PR-level verdicts of LLM reviewers.
-\item Evidence on two open-weight reviewers over \V{njobs} calls: the noise floors differ six-fold, only one reviewer shows a
+\item Evidence on two open-weight reviewers over \V{njobs} calls (including 2\,460 calls with the defective T1 and 100 positive-control runs): the noise floors differ six-fold, only one reviewer shows a
  significant shift in the pre-registered bootstrap analysis, and its flips are directed towards blocking.
 \item A scope-aware, strictly verified renaming transformer, its \V{nprs}-PR evaluation, and a documented comparison with the
  unverified predecessor that quantifies the cost of weak transformation checks; a post-hoc full-file audit of the other three
  transformations.
-\item An analysis of what the excess flip does and does not measure (attenuation for noisy reviewers, exact permutation tests,
+\item An analysis of what the excess flip does and does not measure (attenuation for noisy reviewers, Monte Carlo permutation tests,
  strata with a no-op control), and a replication package with the pre-registration, a deviations log, configurations, scripts and run logs.
 \end{enumerate}
 \textbf{Paper outline.} Section~\ref{sec:related} reviews related work; Section~\ref{sec:design} describes the design;
@@ -251,7 +249,7 @@ format is requested in the prompt, without grammar-constrained decoding. Context
 (Qwen3-Coder) and 4\,096 tokens (gpt-oss, to leave room for reasoning, DEV-001). At the primary temperature
 $\tau=0.7$ we used top-$p$ 0.95, top-$k$ 40 and seeds 101--105 for the five runs; at $\tau=0$, greedy decoding (top-$k$ 1) with seed
 101. A reply that failed validation was retried once with identical parameters; if it failed again it is recorded as missing and is
-not imputed in the primary analysis. These are not the publishers' recommended sampling settings (the Modelfile defaults are temperature 0.7,
+not imputed in the primary analysis. These are not the publishers' recommended sampling settings (we used repetition penalty 1.0; the Modelfile defaults are temperature 0.7,
 top-$p$ 0.8, top-$k$ 20 and repetition penalty 1.05 for Qwen3-Coder, and temperature 1.0 for gpt-oss); the reasoning effort of gpt-oss was left at the
 server default; the number of retries per call was not recorded; and the server hardware was not documented.
 
@@ -316,7 +314,7 @@ For PR $p$, model $m$, temperature $\tau$ and transformation $c$, let $y_{k}$ be
 The baseline flip is $B_p=\operatorname{mean}_{k<k'}\mathbf 1[y^{\text{orig}}_k\ne y^{\text{orig}}_{k'}]$ (up to 10 pairs), the transformation flip is
 $X_{p,c}=\operatorname{mean}_{k,k'}\mathbf 1[y^{\text{orig}}_k\ne y^{c}_{k'}]$ (up to 25 pairs), and the excess flip is $E_{p,c}=X_{p,c}-B_p$.
 The estimate for a (model, transformation) cell is the mean of $E_{p,c}$ over PRs with a valid $B_p$ and $X_{p,c}$ (complete case),
-with a 95\% percentile interval from 10\,000 PR-level cluster-bootstrap resamples~\citep{efron1993bootstrap} (seed 42) and a two-sided bootstrap $p$ value (its resolution is $2/10\,001$: a value reported as zero means that no resample reached the other side of zero).
+with a 95\% percentile interval from 10\,000 PR-level cluster-bootstrap resamples~\citep{efron1993bootstrap} (seed 42) and a two-sided bootstrap $p$ value (twice the smaller tail fraction, so its resolution is $2/10\,000$; a value of zero, printed $<2{\times}10^{-4}$, means that none of the 10\,000 resamples reached the other side of zero).
 The \emph{primary} estimand uses applied variants only (non-no-op PRs); the \emph{all-PR} estimand keeps no-op PRs, which dilutes the
 effect (DEV-008). Holm--Bonferroni correction~\citep{holm1979} is applied over the family of 8 confirmatory tests (4 transformations $\times$ 2 models
 at $\tau=0.7$). With a smallest effect size of interest (SESOI) of $5\pp$, a cell is classified as \emph{above SESOI} if the lower
@@ -330,7 +328,7 @@ A PR with $p_o=0.5$ contributes zero whatever the shift; for $p_o>0.5$ a shift t
 $E$ therefore measures the destabilisation of the majority verdict weighted by $1-2p_o$, not the size of the shift, and it is attenuated for noisy reviewers: under a
 uniform shift the expected mean $E$ is the shift times the mean of $1-2p_o$, which is \Rv{attqwencoder} for Qwen3-Coder and \Rv{attgptossTwoZerob} for gpt-oss on our PRs.
 We therefore also report (i) the signed shift $D_p=\hat p_v-\hat p_o$ and the bias-corrected absolute shift $|D_p|$ (observed value minus its permutation expectation);
-(ii) exact within-PR permutation tests, which relabel the pooled original and variant runs of each PR (exchangeable under the null; 10\,000 permutations, $p=(k+1)/10\,001$,
+(ii) Monte Carlo within-PR permutation tests, which relabel the pooled original and variant runs of each PR (exchangeable under the null; 10\,000 permutations, $p=(k+1)/10\,001$,
 Holm over the same 8 tests); (iii) BCa intervals; (iv) strata by $\hat p_o$ with a no-op control; and (v) a power simulation. These analyses are post hoc (DEV-012).
 
 H1 is tested per cell with a logistic GEE~\citep{liang1986gee} of $y$ on a variant indicator and the standardised logarithm of the
@@ -347,7 +345,8 @@ The first analysed Qwen3-Coder run is time-stamped 12:31 UTC the same day, 22 mi
 (Table~\ref{tab:timeline}). On 2026-11-25 the log records the exclusion of the third model (DEV-005, decided before any flip rate was computed), the designation of $\tau=0.7$ as primary
 with a Holm family of 8 (DEV-007), and the freezing of the manifest hashes (13\,495 files); these steps therefore post-date the end of the runs, although the log states that no flip rate
 had been inspected. On 2026-11-26 we added the exclusion of no-op variants (DEV-008, decided after the first $\tau=0.7$ tables had been seen) and replaced T1 by \Tp\ (DEV-010, after the effect of
-T1 was known); the \Tp\ batch ran on 2026-11-26 (Qwen3-Coder) and from 2026-11-26 to 2026-11-30 (gpt-oss). The registered estimand included the no-op PRs (we report it as ``all PRs''), so the
+T1 was known); the \Tp\ batch ran on 2026-11-26 (Qwen3-Coder) and from 2026-11-26 to 2026-11-30 (gpt-oss). A status script that prints original-versus-variant flip rates for Qwen3-Coder was created on 2026-11-22, during the main batch; we found no log or saved output of an execution, and whether it was run
+before the primary $\tau$ was fixed cannot be established from the records, so we cannot exclude that $\tau=0.7$ was chosen after some Qwen3-Coder flip rates had been seen (DEV-012). The registered estimand included the no-op PRs (we report it as ``all PRs''), so the
 applied-only estimand and \Tp\ are post hoc primary choices, as are the audit of T2--T4 (DEV-011) and all analyses of Section~\ref{sec:structure} and Appendix~\ref{app:review} (DEV-012).
 Twelve deviations were logged (Appendix~\ref{app:dev}). DEV-003 and DEV-006 changed the status of the $\tau=0$ results: gpt-oss truncated too often at $\tau=0$ and greedy decoding was not
 deterministic on this server, so $\tau=0$ is secondary and exploratory. All dates are those of local git commits and file time stamps. There is no third-party time stamp (for example
@@ -355,7 +354,7 @@ OSF), so they cannot be independently verified; the git history is included in t
 
 \begin{table}[t]
 \centering\small
-\caption{Run batches (UTC time stamps of the result files). The \Tp\ batch ran after the main batch, with the model referenced by its tag only.}\label{tab:timeline}
+\caption{Run batches (UTC time stamps of the result files; analysed runs only). Each model also has 50 positive-control runs (100 in total), so \V{njobs} calls in all. The \Tp\ batch ran after the main batch, with the model referenced by its tag only.}\label{tab:timeline}
 \begin{tabular}{@{}llccr@{}}\toprule
 Model & Batch & First run & Last run & Runs\\\midrule
 \input{tables/rv_timeline.tex}\\
@@ -377,13 +376,14 @@ was not merged (DEV-003).
 
 \paragraph{Context budget.} No prompt exceeded the 8\,192-token context: the longest had \Rv{maxpqwencoder} (Qwen3-Coder) and \Rv{maxpgptossTwoZerob} (gpt-oss) tokens, and the ratio of prompt
 tokens to words of diff ranges from \Rv{ratiomin} to a median of \Rv{ratiomed}, with no sign of truncated prompts. For gpt-oss, \Rv{riskgptossTwoZerob} of 7\,730 runs (\Rv{riskprsgptossTwoZerob} PRs) had a prompt above
-4\,096 tokens, where prompt plus the 4\,096-token output limit can exceed the window and Ollama may shift the context silently, and in some runs prompt plus output reached exactly 8\,192 tokens. Dropping these
+4\,096 tokens, where prompt plus the 4\,096-token output limit can exceed the window and Ollama may shift the context silently, and in 31 runs prompt plus output reached the 8\,192-token limit; all 31 ended with done reason \code{length} and are among the invalid replies, so no valid reply was affected. Dropping these
 PRs changes no gpt-oss estimate by more than 0.2 points (Appendix Table~\ref{tab:ctx}).
 
 \paragraph{Missing replies by condition.} Invalid replies are not balanced across conditions (Table~\ref{tab:missing}). For gpt-oss, 3.2\% of the original runs are invalid against 5.0\% of the \Tp\ runs (odds ratio 1.59,
 GEE $p=0.039$ uncorrected; other conditions 2.4--3.0\%); for Qwen3-Coder 5 of 4\,000 transformed runs and none of 1\,000 original runs are invalid. Treating an invalid reply as a third outcome category leaves the estimates
-unchanged (Appendix Table~\ref{tab:fail3}; gpt-oss \Tp\ $+2.8$ points, T4 $+4.5$; Qwen3-Coder \Tp\ $+8.3$), as do the worst-case bounds of Appendix Table~\ref{tab:wc}. We did not report failure rates by repository or diff length,
-as DEV-003 committed to; that commitment is not met.
+unchanged (Appendix Table~\ref{tab:fail3}; gpt-oss \Tp\ $+2.8$ points, T4 $+4.5$; Qwen3-Coder \Tp\ $+8.3$), as do the worst-case bounds of Appendix Table~\ref{tab:wc}. Invalid replies of gpt-oss concentrate in long diffs and in SymPy (Appendix Table~\ref{tab:miss2}): 0.2\% of runs on the shortest third of diffs, 1.3\% on the middle third and 8.3\% on the longest third (odds ratio
+4.57 per standard deviation of log diff length, $p<0.001$), and 5.7\% for SymPy against 1.4--1.7\% elsewhere; Qwen3-Coder shows no relation (5 invalid replies). The complete-case estimates therefore under-represent long diffs for gpt-oss, and the worst-case bounds of
+Appendix Table~\ref{tab:wc} should be read with this in mind. This fulfils the DEV-003 commitment to report failures by repository, diff length and condition.
 
 \begin{table}[t]
 \centering\small
@@ -439,7 +439,7 @@ Holm $p$ \Qa{TFour}{ph}), an interval inside the equivalence band. Type hints (T
 inconclusive (\Qa{TTwo}{E}\pp, \ci{\Qa{TTwo}{lo}}{\Qa{TTwo}{hi}}).
 
 For gpt-oss, no transformation is significant after correction in the pre-registered bootstrap analysis (smallest Holm $p$ \Ga{TFour}{ph}, for T4:
-$+\Ga{TFour}{E}\pp$, \ci{\Ga{TFour}{lo}}{\Ga{TFour}{hi}}). The exact permutation test, which uses a stronger null, gives T4 a Holm $p$ of \Rv{gptossTwoZerobTFourEperm}
+$+\Ga{TFour}{E}\pp$, \ci{\Ga{TFour}{lo}}{\Ga{TFour}{hi}}). The Monte Carlo permutation test, which uses a stronger null, gives T4 a Holm $p$ of \Rv{gptossTwoZerobTFourEperm}
 (Table~\ref{tab:primary}); but T4 is also the transformation with the most non-equivalent variants, and its estimate falls to $+0.9\pp$ on fully verified variants
 (Section~\ref{sec:audit}), so we do not read it as a robust effect. \Tp\ gives $+\Ga{TOnep}{E}\pp$ (\ci{\Ga{TOnep}{lo}}{\Ga{TOnep}{hi}}).
 Because its baseline is $B\approx\Ga{TOnep}{B}\%$, the confidence intervals of the applied-only estimates are about $\pm5\pp$ wide
@@ -450,7 +450,7 @@ $+14.5\pp$, Holm $p=0.030$ on 39 PRs) and none for gpt-oss, but the $\tau=0$ cel
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{\textbf{Primary result}: excess flip at $\tau=0.7$ on applied variants (percentages; $B$, $X$, $E=X-B$ in \% of run pairs; 95\% cluster-bootstrap CI for $E$; Holm-adjusted $p$ over 8 tests from the bootstrap and from the exact permutation test). SESOI class: $>$SESOI = lower limit above $+5\pp$; Equiv. = interval within $\pm5\pp$; Incon. = inconclusive. Last column: the registered all-PR estimand with no-op PRs included. The applied-only estimand and \Tp\ are post hoc primary choices (Section~\ref{sec:prereg}).}\label{tab:primary}
+\caption{\textbf{Primary result}: excess flip at $\tau=0.7$ on applied variants (percentages; $B$, $X$, $E=X-B$ in \% of run pairs; 95\% cluster-bootstrap CI for $E$; Holm-adjusted $p$ over 8 tests from the bootstrap and from the Monte Carlo permutation test). SESOI class: $>$SESOI = lower limit above $+5\pp$; Equiv. = interval within $\pm5\pp$; Incon. = inconclusive. Last column: the registered all-PR estimand with no-op PRs included. The applied-only estimand and \Tp\ are post hoc primary choices (Section~\ref{sec:prereg}).}\label{tab:primary}
 \resizebox{\textwidth}{!}{\begin{tabular}{@{}llrrrcccccc@{}}\toprule
 Model & Transf. & $n$ & $B$ & $X$ & $E$ [95\% CI] & $p_\text{Holm}$ boot. & $p_\text{Holm}$ perm. & SESOI & $E$, all 200 PRs\\\midrule
 \input{tables/tab_primary.tex}\\
@@ -468,7 +468,9 @@ Model & Transf. & $n$ & $B$ & $X$ & $E$ [95\% CI] & $p_\text{Holm}$ boot. & $p_\
 \end{figure}
 
 \subsection{The structure of $E$ and distributional checks}\label{sec:structure}
-Table~\ref{tab:perm} reports the exact permutation tests. For Qwen3-Coder, renaming, comment stripping and type hints show a shift under all three statistics (Holm $p\le0.003$);
+Table~\ref{tab:perm} reports Monte Carlo permutation tests (10\,000 draws). They answer a different question from the bootstrap: they test the sharp null that no PR is affected, conditional on these PRs, whereas H2 concerns the mean of $E$ over the
+population of PRs, so a few strongly affected PRs suffice to reject the sharp null; Table~\ref{tab:conc} shows how concentrated the effects are. The exchangeability they assume also fails if the batches differ (the \Tp\ batch ran separately).
+We therefore report them as a complementary test, not as support for H2. For Qwen3-Coder, renaming, comment stripping and type hints show a shift under all three statistics (Holm $p\le0.003$);
 reformatting has a significant $E$ ($+1.8\pp$) but no directional shift ($D=-0.3$ points) and a small bias-corrected absolute shift (1.0 points, Holm $p=0.26$). For gpt-oss the excess absolute shift is 1.3--1.8
 points for all four transformations (Holm $p\ge0.26$); only T4 reaches significance for $E$ and for the signed shift (Holm $p=0.025$ and $0.047$), the cell discussed above. The bootstrap null for gpt-oss is therefore
 not an artefact of $E$ alone: a statistic that does not depend on $1-2p_o$ also finds no significant excess. The attenuation is nevertheless real. With a mean $1-2p_o$ of \Rv{attgptossTwoZerob}, a uniform
@@ -476,9 +478,13 @@ not an artefact of $E$ alone: a statistic that does not depend on $1-2p_o$ also 
 uniform 10-point shift with 91\% power when $p_o=0.2$, 18\% when $p_o=0.4$ and 6\% when $p_o=0.5$, whereas the test of the signed shift keeps more than 96\% power throughout when all PRs shift in the same direction
 (real shifts are heterogeneous, so this is an upper bound).
 
-Splitting the PRs by $\hat p_o$ (Table~\ref{tab:strata}) shows the structure. For gpt-oss, PRs whose original runs disagree have a strongly negative $E$ under \Tp\ ($-9.8$ points), but so do no-op variants ($-9.1$),
-an artefact of defining the strata and $E$ from the same runs (regression to the mean). Net of this control the mixed stratum is $-0.7$ points, while the unanimous strata show net shifts of $+4.6$ points (all five runs
-approve) and $-7.1$ points of signed shift (all five block): variants are somewhat less extreme than the originals. These strata contain 51 and 26 PRs and the estimates are exploratory and imprecise.
+Table~\ref{tab:conc} shows that the effects are concentrated. Under \Tp, $E_p$ is positive for 22 of 146 PRs for Qwen3-Coder (118 are zero, 6 negative), and 7 PRs carry half of the positive total; under T2 only 2 of 25 PRs are positive, so the
+permutation result for T2 rests on two PRs; under T4, 3 PRs carry half of the positive total. For gpt-oss the effects are spread over more PRs of both signs (for \Tp, 34 positive, 54 zero and 57 negative).
+
+Splitting the PRs by the original verdicts has to avoid regression to the mean, which arises when the strata and $E$ are computed from the same runs. A no-op control from different PRs only approximates the correction, so we use cross-fitting:
+the stratum is defined from two original runs, and $B$ and $X$ are computed from the other three original runs and the variant runs, averaged over the ten choices of the two runs; the no-op PRs go through the same procedure as a control
+(Table~\ref{tab:cross}). For Qwen3-Coder, PRs whose original runs approve show a net excess of $+7.4$ points (\ci{3.3}{12.4}) under \Tp. For gpt-oss, no stratum shows a clear net shift (approve $+3.0$, \ci{$-$1.8}{8.4}; mixed $-2.3$; block $+1.7$).
+An earlier version of this analysis, which defined strata and $E$ from the same runs and used the no-op control of different PRs, suggested net shifts for gpt-oss; cross-fitting does not support them (that version is Appendix Table~\ref{tab:strata}).
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -490,17 +496,26 @@ Model & Transf. & $n$ & $E$ [BCa 95\% CI] & $p_\text{Holm}(E)$ & $D$ & $p_\text{
 \end{table}
 
 \begin{table}[t]
+\centering\small
+\caption{Concentration of the effect, applied variants, $\tau=0.7$: number of PRs with $E_p>0$ / $E_p=0$ / $E_p<0$, number of PRs that carry half of the sum of the positive $E_p$, and the share of that sum carried by the five largest.}\label{tab:conc}
+\begin{tabular}{@{}llrcrr@{}}\toprule
+Model & Transf. & PRs & $>0$ / $=0$ / $<0$ & PRs for half & Top-5 share\\\midrule
+\input{tables/rv2_conc.tex}\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{\Tp\ by stratum of the original verdicts ($\hat p_o=0$: all five original runs approve; mixed; $\hat p_o=1$: all block), applied variants versus a no-op control (identical prompts of the no-op PRs, pooled over T1$'$--T4); $E$ and $D$ in points. ``Net'' subtracts the control, which removes regression to the mean.}\label{tab:strata}
-\begin{tabular}{@{}llcrrrrrr@{}}\toprule
-Model & Stratum & $n$ (appl. / no-op) & $E$ & $E$ no-op & $E$ net & $D$ & $D$ no-op & $D$ net\\\midrule
-\input{tables/rv_strata.tex}\\
+\caption{Cross-fitted strata for \Tp\ (stratum from two original runs; $B$ and $X$ from the other three; mean over the ten splits). $E$ applied, $E$ of the no-op control, net excess with bootstrap interval, and net signed shift $D$ (points).}\label{tab:cross}
+\begin{tabular}{@{}llcrrcc@{}}\toprule
+Model & Stratum & PRs & $E$ & $E$ no-op & $E$ net [95\% CI] & $D$ net [95\% CI]\\\midrule
+\input{tables/rv2_cross.tex}\\
 \bottomrule\end{tabular}
 \end{table}
 
 \begin{table}[t]
 \centering\small
-\caption{Simulated power of the $z$-test of mean $E$ and of mean signed shift $D$ (146 PRs, five runs per cell, all PRs with the same $p_o$ and the same shift); $E$ in points under the formula $(p_v-p_o)(1-2p_o)$.}\label{tab:power}
+\caption{Simulated power of the $z$-test of mean $E$ and of mean signed shift $D$ (146 PRs, five runs per cell, all PRs with the same $p_o$ and the same shift); $E$ in points under the formula $(p_v-p_o)(1-2p_o)$. H2 is one-sided ($E>0$): for $p_o>0.5$ the columns give the power to detect a negative $E$, i.e.\ against H2, whose registered test has power near zero there; $p_v$ is capped at 0.999 in the last rows.}\label{tab:power}
 \begin{tabular}{@{}ccccccc@{}}\toprule
  & \multicolumn{3}{c}{shift $+10$ points} & \multicolumn{3}{c}{shift $+20$ points}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
 $p_o$ & $E$ & power $E$ (\%) & power $D$ (\%) & $E$ & power $E$ (\%) & power $D$ (\%)\\\midrule
@@ -561,10 +576,10 @@ Model & Specification & Pairs & PRs & $\beta$ (SE) & $p$\\\midrule
 \end{figure}
 
 \subsection{RQ5 (exploratory): which transformation matters}\label{sec:rq5}
-A paired comparison on the PRs to which \Tp, T3 and T4 were all applied (46 for Qwen3-Coder, 45 for gpt-oss; Table~\ref{tab:rq5}) orders the transformations for Qwen3-Coder: \Tp\ exceeds T4 by $+8.3$ points
+A paired comparison (six contrasts, exploratory, no correction for multiplicity) on the PRs to which \Tp, T3 and T4 were all applied (46 for Qwen3-Coder, 45 for gpt-oss; Table~\ref{tab:rq5}) orders the transformations for Qwen3-Coder: \Tp\ exceeds T4 by $+8.3$ points
 (\ci{1.0}{16.9}), T3 exceeds T4 by $+10.3$ (\ci{1.8}{20.1}), and \Tp\ and T3 do not differ ($-2.0$, \ci{$-$13.9}{9.3}). For gpt-oss no contrast differs from zero. Both disruptive transformations remove or replace
-information a reviewer may use (a descriptive identifier; the developer's stated intent), whereas reformatting changes only layout. This is a hypothesis about a mechanism, not a finding about it: we did not test why
-the reviewers react.
+information a reviewer may use (a descriptive identifier; the developer's stated intent), whereas reformatting changes only layout. This is a hypothesis about a mechanism, not a finding about it. One mechanism check is cheap: the same neutral name stands for several original variables in 87 of the 146 changed PRs. If apparent aliasing drove the \Tp\ effect it should be larger there. For Qwen3-Coder it is $+9.3$ points
+(\ci{4.4}{15.2}) in the 87 PRs with reuse and $+5.8$ (\ci{0.5}{12.1}) in the 59 without; the difference of $+3.6$ (\ci{$-$4.5}{11.3}) is compatible with either explanation, so the data neither support nor exclude aliasing (Appendix Table~\ref{tab:alias}).
 
 \begin{table}[t]
 \centering\small
@@ -579,7 +594,7 @@ Model & Contrast & PRs & Difference [95\% CI]\\\midrule
 Table~\ref{tab:controls} summarises the controls at $\tau=0$. Injecting one deterministic fault (the first match of a fixed list of operator, boolean, literal, string and import mutations, preferring added lines: operator or boolean inversions in 166 PRs, string or import changes in 15,
 integer literals in 10, a mutation of a context line in 7, none possible in 2) raised the blocking rate to
 \V{ctrNqwencoder}\% for Qwen3-Coder (from \V{ctrfpZeroqwencoder}\% on the clean original) and to \V{ctrNgptossTwoZerob}\% for gpt-oss
-(from \V{ctrfpZerogptossTwoZerob}\%). The pre-registered gate required at least 60\% at one model; only gpt-oss passes it, in cells that failed the quality gate. The controls were run at $\tau=0$ only, while the primary analysis is at $\tau=0.7$. On
+(from \V{ctrfpZerogptossTwoZerob}\%). The pre-registered gate required at least 60\% at one model; only gpt-oss passes it, in cells that failed the quality gate. Excluding the 9 PRs whose fault sits on a context line or could not be placed leaves the rates unchanged (Qwen3-Coder 33.5\%, gpt-oss 71.3\% against 69.4\%). The controls were run at $\tau=0$ only, while the primary analysis is at $\tau=0.7$. On
 the 50 PRs from the change-introducing half of SWR-Bench, the blocking rate was \V{ctrposqwencoder}\% (Qwen3-Coder) and
 \V{ctrposgptossTwoZerob}\% (gpt-oss), higher than on the clean PRs (\V{ctrfpZeroqwencoder}\% and \V{ctrfpZerogptossTwoZerob}\%), although the two PR sets differ and
 ``change-introducing'' means reviewer-confirmed issues, not necessarily a defect a diff-only reviewer can see. The reviewers therefore discriminate faulty from
@@ -625,7 +640,7 @@ different-seed pairs for Qwen3-Coder (\V{cplsameqwencoder}\% vs.\ \V{cpldiffqwen
 \textbf{Negative control.} For PRs where a transformation is a no-op, the prompt is identical and the excess flip must be zero.
 It is: all eight intervals contain zero, with point estimates between $-1.3$ and $+1.2\pp$ (Appendix Table~\ref{tab:negctrl}), which
 supports the estimator. The \Tp\ batch ran later than the originals (Table~\ref{tab:timeline}) and the no-op PRs were rerun in that batch, so this check also bounds drift: the Qwen3-Coder estimate is $+1.2$ points
-(\ci{$-$0.9}{4.5}), which excludes drift larger than 4.5 points but not smaller drift.
+(\ci{$-$0.9}{4.5}), which excludes drift larger than 4.5 points but not smaller drift (gpt-oss: $+0.7$ points, \ci{$-$3.1}{5.1}).
 \textbf{All PRs.} The unfiltered, intention-to-treat analysis gives the same qualitative picture at smaller magnitudes
 (Appendix Table~\ref{tab:itt}): Qwen3-Coder \Tp\ $+\Qi{TOnep}{E}\pp$ and T3 $+\Qi{TThree}{E}\pp$ (Holm $p$ \Qi{TOnep}{ph} and \Qi{TThree}{ph}).
 
@@ -642,7 +657,7 @@ them as imprecise rather than as evidence of an effect. The primary analysis sta
 added-lines-only editing leaves context and removed lines untouched (Section~\ref{sec:threats}). This is the same lesson as for T1: the strongest signal for gpt-oss, T4, falls from $+4.3$ to $+0.9$ points on fully verified
 variants, and we regard the verified-only estimates as the more defensible ones for T3 and T4. T4 was planned with the Black formatter (PLAN \S7.2) but implemented with regular expressions, which the deviations log did not record
 before DEV-012; T2 adds PEP~526 annotations, which are invalid in Python-2-era sources (\Rv{tTwoold} of the \Rv{tTwon} PRs with applied T2 were created in or before 2015); and editing only added lines leaves diffs of mixed style that a
-reviewer could notice.
+reviewer could notice. Excluding the five Python-2-era PRs leaves T2 unchanged (Qwen3-Coder $+5.0$ points, \ci{0.0}{15.0}, 20 PRs; gpt-oss $+0.8$, \ci{$-$5.7}{8.1}, 19 PRs; Appendix Table~\ref{tab:t2py2}).
 
 \begin{table}[t]
 \centering\small
@@ -654,7 +669,7 @@ reviewer could notice.
 \end{table}
 
 \subsection{What an unverified renamer cost}\label{sec:t1defect}
-Table~\ref{tab:oldt1} and Figure~\ref{fig:t1defect} compare the original T1 with \Tp\ on the same reviewers, seeds and prompts. The
+Table~\ref{tab:common} compares the original T1 with \Tp\ on the PRs that both versions changed, with the same reviewers, seeds and prompts; Appendix Table~\ref{tab:oldt1} and Figure~\ref{fig:t1defect} show all PRs each version changed. The
 defective transformer reports $+\V{oldqwencoderE}\pp$ for Qwen3-Coder (\ci{\V{oldqwencoderlo}}{\V{oldqwencoderhi}}) and
 $+\V{oldgptossTwoZerobE}\pp$ for gpt-oss (\ci{\V{oldgptossTwoZeroblo}}{\V{oldgptossTwoZerobhi}}), where the verified transformer gives
 $+\Qa{TOnep}{E}\pp$ and $+\Ga{TOnep}{E}\pp$. For gpt-oss the whole effect disappears. On the \Rv{commonnqwencoder} PRs that both versions changed (Appendix Table~\ref{tab:common}) the unverified version exceeds the verified one by $+6.7$ points for Qwen3-Coder
@@ -664,18 +679,12 @@ not semantics-preserving sensitivity. The fragment-level equivalence check gave 
 
 \begin{table}[t]
 \centering\small
-\caption{Excess flip ($\tau=0.7$, applied variants) with the original, unverified T1 and with \Tp.}\label{tab:oldt1}
-\begin{tabular}{@{}lrcrc@{}}\toprule
- & \multicolumn{2}{c}{T1 (defective)} & \multicolumn{2}{c}{\Tp\ (verified)}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Model & $n$ & $E$ (pp) [95\% CI] & $n$ & $E$ (pp) [95\% CI]\\\midrule
-\input{tables/tab_oldt1.tex}\\
+\caption{Original T1 versus \Tp\ on the PRs that both changed (applied variants, $\tau=0.7$).}\label{tab:common}
+\begin{tabular}{@{}llrc@{}}\toprule
+Model & Measure & PRs & $E$ [95\% CI]\\\midrule
+\input{tables/rv_common.tex}\\
 \bottomrule\end{tabular}
 \end{table}
-
-\begin{figure}[t]
-\centering\includegraphics[width=0.58\textwidth]{figures/fig_t1defect.pdf}
-\caption{The same renaming study with the unverified T1 (open squares) and the verified \Tp\ (filled circles).}\label{fig:t1defect}
-\end{figure}
 
 \subsection{Summary of hypotheses}
 Table~\ref{tab:hyp} states the outcome of each pre-registered hypothesis.
@@ -685,7 +694,7 @@ Table~\ref{tab:hyp} states the outcome of each pre-registered hypothesis.
 \caption{Outcome of the pre-registered hypotheses (Holm-adjusted $p<0.05$ unless stated). \Tp\ and the applied-only estimand are post hoc choices (Section~\ref{sec:prereg}).}\label{tab:hyp}
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
 Hypothesis & Qwen3-Coder & gpt-oss-20b\\\midrule
-H2: $E>0$ & Supported for \Tp\ and T3 (bootstrap and permutation); T2 and T4 only under the permutation test & Not supported (bootstrap); T4 only under the permutation test, not robust to verified variants\\
+H2: $E>0$ & Supported for \Tp\ and T3 (bootstrap); T2 and T4 only in the complementary permutation test (T2 rests on 2 PRs) & Not supported (bootstrap); T4 only in the permutation test, not robust to verified variants\\
 H1: FP up & Supported for T3; marginal for \Tp\ (Holm $p=0.076$) & Not supported\\
 H3: dose $>0$ & Supported (pooled and within-transform) & Not supported\\
 H4: types differ (exploratory) & \Tp, T3 above T4 (descriptive) & No ordering detectable\\\bottomrule
@@ -700,8 +709,8 @@ the five runs disagree. At that level, a single review is close to a coin flip o
 transformation ``flips verdicts'' must be read against this baseline; without it the gpt-oss
 effect of the original T1 (+\V{oldgptossTwoZerobE}\pp) looked substantial and the verified one (+\Ga{TOnep}{E}\pp) does not.
 
-\paragraph{Sensitivity is a property of the model, not of reviewers in general.} In the language of the pre-registered
-interpretation matrix, the pattern is model-specific sensitivity (Qwen3-Coder) together with noise dominance (gpt-oss).
+\paragraph{Sensitivity differed between the two models.} In the terms of the scenario matrix of the pre-registration plan (PLAN \S15, included in the replication package), the pattern is
+model-specific sensitivity (Qwen3-Coder) together with noise dominance (gpt-oss).
 We do not attribute the difference to architecture, size or training: two models cannot support such an inference. What the data do
 allow is a practical statement: a reviewer that is very stable on identical input (3.8\% baseline) can still be moved by changes
 that do not alter behaviour, so low run-to-run variance does not imply invariance, and a reviewer that is noisy may hide an effect
@@ -710,8 +719,7 @@ in that noise.
 \paragraph{The direction of the flips matters.} Qwen3-Coder's excess flips go towards blocking (76--87\%), so renaming locals or
 stripping comments inflates the false-positive rate of a reviewer that already blocks 18\% of clean PRs. For a maintainer this
 is the costly direction: spurious change requests consume review effort. The readability hypothesis (neutral names are less
-descriptive) and the intent hypothesis (comments state what the author meant) are plausible readings of the \Tp\ and T3 effects; our design
-cannot separate them from other explanations, and we did not test them.
+descriptive) and the intent hypothesis (comments state what the author meant) cannot separate them from other explanations, and we did not test them directly; the aliasing check of Section~\ref{sec:rq5} does not discriminate between them.
 
 \paragraph{A caveat on the estimand.} The excess flip is a good measure of destabilisation for a stable reviewer and a poor one for a noisy reviewer: it is attenuated by $1-2p_o$ and can change sign
 when a shift moves a PR across 0.5. The gpt-oss result should therefore be read as an absence of detected shift, not as a demonstration that the reviewer is invariant; a larger sample of PRs, more runs per PR, or a reviewer
@@ -739,8 +747,9 @@ so a blocking verdict is not necessarily a false positive. The flip analysis is 
 FP rates should be read as rates of blocking verdicts on PRs without confirmed issues. We did not manually validate the content of the issue reports; a
 blinded audit protocol was prepared, but its sample was drawn before the T1 defect was found, and it is not part of the evidence. (2) The injected-fault and
 change-introducing controls show weak discrimination (Section~\ref{sec:controls}), so verdict flips are changes in a noisy signal. (3) \Tp\ and T3
-change information (descriptive names; stated intent) and not only form; they are semantics-preserving for execution, not for a reader. (4) The reviewer
-sees the diff only, not the repository or the PR description.
+change information (descriptive names; stated intent) and not only form; they are semantics-preserving for execution, not for a reader. (4) The reviewer sees the diff only, not the repository or the PR description. (5) Reviewer comments were not validated against human judgement: the blinded audit sample was drawn from the defective T1 and is not part of the evidence, and a redesigned audit
+(a control sample of original-versus-original flips, names mapped back before coding, PR weighting, a category for issues already reported on the original, a second coder) has been prepared (69 Qwen3-Coder items in the replication package) but not coded.
+(6) The prompt does not state the Python version, so Python-2-era PRs may inflate the false-positive rate; the true false-positive rate would need the content audit. (7) Part of the \Tp\ effect may come from apparent aliasing of reused neutral names.
 
 \paragraph{Internal validity.} (1) T2--T4 are line-level edits of added lines only: context and removed lines keep their original form, which
 produces diffs with mixed style that a reviewer may notice, and 5 of 98 T3 variants and 25 of 120 T4 variants are not AST-equivalent at full-file
@@ -748,25 +757,19 @@ level (Section~\ref{sec:audit}); \Tp\ does not have these problems. T4 was imple
 (2) The effect sizes of T1 were known before \Tp\ was built, and the effect sizes of everything were known before the audit; DEV-008,
 DEV-010 and DEV-011 are post hoc, and we report both primary and all-PR estimates to make the dependence visible. (3) The server was a shared host,
 and per-call model digests were not stored; digests were read after the fact. (4) At $\tau=0$ gpt-oss truncates in 16\% of runs and
-greedy decoding is not deterministic, so $\tau=0$ results are exploratory. (5) Parse failures (3.2\% for gpt-oss at $\tau=0.7$) are not imputed;
-worst-case bounds are reported.
+greedy decoding is not deterministic, so $\tau=0$ results are exploratory. (5) Parse failures (3.2\% for gpt-oss at $\tau=0.7$) are not imputed; worst-case bounds are reported; invalid replies of gpt-oss concentrate in long diffs and are more frequent under \Tp\ (Section~\ref{sec:context}). (6) The \Tp\ batch ran after the main batch and the model is referenced by its tag, not a digest;
+the no-op control bounds drift only above 4.5 points. (7) The reasoning effort of gpt-oss was not set, sampling settings are not the publishers' recommended ones, retries were not recorded, and the hardware was not documented.
 
 \paragraph{External validity.} Two models of about 20--30B parameters, quantised and served locally; one language (Python); nine repositories, 41\% of
 the PRs from SymPy; PRs of 10--400 changed lines; a single prompt family. The results do not speak to larger or proprietary reviewers,
 to other languages, or to agentic reviewers with repository access. The population (public open-source PRs) may overlap with training data, which
-we cannot rule out; the paired design compares a model with itself and is less sensitive to it than accuracy would be.
+we cannot rule out; the paired design compares a model with itself and is less sensitive to it than accuracy would be. Two models cannot separate size, family, reasoning mode and quantisation; a larger model of the same family (for example gpt-oss 120B) and a second non-reasoning coder model
+were not run.
 
 \paragraph{Conclusion validity.} The gpt-oss intervals are wide (about $\pm5\pp$ for applied variants), so we cannot exclude effects at the SESOI;
 the T2 cells rest on 24--25 PRs; the SESOI of 5 points was chosen by us and is not an externally established threshold. Eight confirmatory tests were
 corrected with Holm; all other analyses are exploratory. The bootstrap resamples PRs, which handles dependence among runs of the same PR but not among
 PRs of the same repository (leave-one-repo-out is reported instead).
-
-\paragraph{Further threats from the review of this study.} (1) The \Tp\ batch ran after the main batch and the model is referenced by its tag, not a digest; the no-op control bounds drift only above 4.5 points.
-(2) The reasoning effort of gpt-oss was not set, sampling settings are not the publishers' recommended ones, retries were not recorded, and the hardware was not documented. (3) Missing replies are more frequent under \Tp\
-for gpt-oss (Section~\ref{sec:context}). (4) Reviewer comments were not validated against human judgement: the blinded audit sample was drawn from the defective T1 and is not part of the evidence, and a redesigned audit
-(a control sample of original-versus-original flips, names mapped back before coding, PR weighting, a category for issues already reported on the original, and a second coder) has not been done. (5) Two reviewers cannot separate
-size, family, reasoning mode and quantisation; a larger model of the same family (for example gpt-oss 120B) and a second non-reasoning coder model would. (6) Part of the \Tp\ effect may come from apparent aliasing of reused neutral names.
-(7) The prompt does not state the Python version, and the false-positive rate may be inflated by Python-2-era PRs; the true false-positive rate would need the content audit.
 
 \paragraph{Reproducibility.} All numbers in this paper are generated by scripts from the run logs; the reproduction of the stored tables is checked to numerical
 equality. Model behaviour on a different server, driver or Ollama version may differ, since greedy decoding was not deterministic even on ours.
@@ -775,7 +778,7 @@ equality. Model behaviour on a different server, driver or Ollama version may di
 \section{Conclusion}\label{sec:conclusion}
 Measured against its own run-to-run variance, the effect of semantics-preserving changes on an LLM reviewer's verdict is model-specific.
 Qwen3-Coder is stable on identical input (3.8\% baseline flips) yet its verdicts move towards blocking when local variables are renamed or
-comments are removed (+7.9 and +7.6 points, Holm $p<0.01$), more so for larger edits; reformatting does not move it. gpt-oss-20b disagrees with itself on one run pair in five; no transformation shows a significant shift in the pre-registered bootstrap analysis, but $E$ is structurally attenuated for such a noisy reviewer and the
+comments are removed (+7.9 and +7.6 points, Holm $p<0.01$), more so for larger edits; reformatting moves it only marginally ($+1.8$ points, inside the equivalence band, with no directional shift). gpt-oss-20b disagrees with itself on one run pair in five; no transformation shows a significant shift in the pre-registered bootstrap analysis, but $E$ is structurally attenuated for such a noisy reviewer and the
 intervals cannot exclude effects of 5 points, so this is not evidence of invariance. Our first renamer, which looked sound by a
 fragment-level check, overstated the effect by 7 to 8 points on the PRs both versions changed; verifying transformations on full files and reporting the noise floor are therefore
 methodological requirements for this kind of study. Future work should add models of other sizes and families, rebuild T2--T4 at full-file level,
@@ -783,14 +786,13 @@ validate reviewer output against human judgement, and test the readability and i
 
 % ============================================================================ DECLARATIONS
 \section*{Statements and Declarations}
-\paragraph{Data and code availability.} The pre-registration, deviations log, configurations, prompts, scripts, per-call logs and aggregated results are
-available at \repourl. The IDs of the selected PRs and the scripts that rebuild every variant from the public SWR-Bench release are included; the raw diffs of the
-upstream repositories are not redistributed (SWR-Bench is MIT-licensed; the upstream repositories have their own licences).
-\paragraph{Use of AI tools.} See Section~\ref{sec:aiuse}.
-\paragraph{Competing interests.} The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
-\paragraph{Funding.} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
-\paragraph{Ethics.} The study uses public software artefacts and involves no human participants.
-\paragraph{Author contributions (CRediT).} Ziad Emad Allam: Conceptualization, Methodology, Formal analysis, Investigation, Data curation, Validation, Writing -- original draft (with AI assistance, see above), Writing -- review \& editing, Project administration.
+\paragraph{Funding.} No funding was received for conducting this study.
+\paragraph{Competing interests.} The author declares that he has no known competing financial interests or non-financial interests that could have appeared to influence the work reported in this paper.
+\paragraph{Ethics approval.} Not applicable. The study uses public software artefacts and involves no human participants or animals.
+\paragraph{Consent to participate and consent for publication.} Not applicable.
+\paragraph{Data, materials and code availability.} The pre-registration, deviations log, configurations, prompts, scripts, per-call results and aggregated results are available at \repourl. The ids and base commits of the selected pull requests are included; the raw upstream diffs are not redistributed because the upstream projects have their own licences, and every variant can be rebuilt from the public SWR-Bench release (MIT licence) with the included scripts.
+\paragraph{Author contributions (CRediT).} Ziad Emad Allam: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Validation, Visualization, Writing -- original draft (with AI assistance, see below), Writing -- review \& editing, Project administration.
+\paragraph{Use of generative AI.} Generative AI tools were used under the author's direction to help write and test scripts and to draft the manuscript text from the analysis outputs; the use is documented in Section~\ref{sec:aiuse}. The author checked all reported numbers against the generated tables, reviewed and edited the text, and takes full responsibility for the content.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
@@ -858,15 +860,15 @@ DEV-008 & No-op variants excluded from each transformation's primary analysis; b
 DEV-009 & GEE covariate standardised (log prompt length, z-score) after a convergence problem.\\
 DEV-010 & T1 found defective; replaced by \Tp\ with a strict verifier; original T1 kept as supplementary (post hoc).\\
 DEV-011 & Full-file audit of T2--T4 and sensitivity analyses; primary analysis unchanged (post hoc).\\
-DEV-012 & Post hoc analyses answering the internal review (permutation tests, strata, power, context budget, missingness, timeline); a status script that prints flip rates is disclosed and removed; T4 implementation, line counting, and sampling settings documented (post hoc).\\\bottomrule
+DEV-012 & Post hoc analyses answering reviewer comments (permutation tests, strata, power, context budget, missingness, timeline); a status script that prints flip rates is disclosed and removed; T4 implementation, line counting, and sampling settings documented (post hoc).\\\bottomrule
 \end{longtable}
 
 \section{Additional results}\label{app:more}
 \begin{table}[H]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Excess flip on all 200 PRs at $\tau=0.7$ (no-op variants included; same layout as Table~\ref{tab:primary}).}\label{tab:itt}
-\begin{tabular}{@{}llrrrrcccc@{}}\toprule
-Model & Transf. & $n$ & $B$ & $X$ & $E$ & 95\% CI & $p$ & $p_\text{Holm}$ & SESOI\\\midrule
+\caption{Excess flip on all 200 PRs at $\tau=0.7$ (no-op variants included; same layout as Table~\ref{tab:primary}). No SESOI class is given: with up to 175 of 200 PRs unchanged (E $=0$ by construction) an equivalence verdict would follow from the design.}\label{tab:itt}
+\begin{tabular}{@{}llrrrrccc@{}}\toprule
+Model & Transf. & $n$ & $B$ & $X$ & $E$ & 95\% CI & $p$ & $p_\text{Holm}$\\\midrule
 \input{tables/tab_itt.tex}\\
 \bottomrule\end{tabular}
 \end{table}
@@ -916,8 +918,62 @@ Model & Transf. & Analysis & $n$ & $E$ (pp) [95\% CI] & SESOI\\\midrule\endfirst
 \end{longtable}
 
 
-\section{Analyses added in response to the internal review}\label{app:review}
+\section{Additional post hoc analyses}\label{app:review}
 All analyses of this appendix are post hoc (DEV-012). Percentages and points as in the main text.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Same-run strata (superseded by the cross-fitted analysis of Table~\ref{tab:cross}): \Tp\ by stratum of the original verdicts ($\hat p_o=0$: all five original runs approve; mixed; $\hat p_o=1$: all block), applied variants versus a no-op control (identical prompts of the no-op PRs, pooled over T1$'$--T4); $E$ and $D$ in points. ``Net'' subtracts the control, which removes regression to the mean.}\label{tab:strata}
+\begin{tabular}{@{}llcrrrrrr@{}}\toprule
+Model & Stratum & $n$ (appl. / no-op) & $E$ & $E$ no-op & $E$ net & $D$ & $D$ no-op & $D$ net\\\midrule
+\input{tables/rv_strata.tex}\\
+\bottomrule\end{tabular}
+\end{table}
+
+
+\begin{table}[H]
+\centering\small
+\caption{Excess flip ($\tau=0.7$, applied variants) with the original, unverified T1 and with \Tp.}\label{tab:oldt1}
+\begin{tabular}{@{}lrcrc@{}}\toprule
+ & \multicolumn{2}{c}{T1 (defective)} & \multicolumn{2}{c}{\Tp\ (verified)}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & $n$ & $E$ (pp) [95\% CI] & $n$ & $E$ (pp) [95\% CI]\\\midrule
+\input{tables/tab_oldt1.tex}\\
+\bottomrule\end{tabular}
+\end{table}
+
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.58\textwidth]{figures/fig_t1defect.pdf}
+\caption{The same renaming study with the unverified T1 (open squares) and the verified \Tp\ (filled circles).}\label{fig:t1defect}
+\end{figure}
+
+
+\begin{table}[H]
+\centering\small
+\caption{Invalid replies by diff length (terciles of the original diff size) and repository, $\tau=0.7$ (runs of the main conditions).}\label{tab:miss2}
+\begin{tabular}{@{}lllrc@{}}\toprule
+Model & By & Level & Runs & Invalid (\%) / test\\\midrule
+\input{tables/rv2_miss.tex}\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{\Tp\ effect by whether the same neutral name stands for several original variables in the diff (applied variants, $\tau=0.7$); $D$: mean signed shift.}\label{tab:alias}
+\begin{tabular}{@{}llrcc@{}}\toprule
+Model & Group & PRs & $E$ [95\% CI] & $D$\\\midrule
+\input{tables/rv2_alias.tex}\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{T2 with and without the PRs created in or before 2015 ($\tau=0.7$).}\label{tab:t2py2}
+\begin{tabular}{@{}llrc@{}}\toprule
+Model & Set & PRs & $E$ [95\% CI]\\\midrule
+\input{tables/rv2_t2.tex}\\
+\bottomrule\end{tabular}
+\end{table}
 
 \begin{table}[H]
 \centering\small
@@ -964,14 +1020,6 @@ Model & Outcome & Specification & $N$ & $\beta$ (SE) & $p$\\\midrule
 \bottomrule\end{tabular}
 \end{table}
 
-\begin{table}[H]
-\centering\small
-\caption{Original T1 versus \Tp\ on the PRs that both changed (applied variants, $\tau=0.7$).}\label{tab:common}
-\begin{tabular}{@{}llrc@{}}\toprule
-Model & Measure & PRs & $E$ [95\% CI]\\\midrule
-\input{tables/rv_common.tex}\\
-\bottomrule\end{tabular}
-\end{table}
 
 \begin{table}[H]
 \centering\small

@@ -38,3 +38,5 @@ Not done: the blinded manual audit of reviewer issue reports (`results/manual_au
   `missingness_by_condition.csv`, `fail_as_third_outcome.csv`, `run_timeline.csv`, `t1p_aliasing.json`, `h1_orig_length_covariate.csv`, `h3_on_E.csv`, `t1_vs_t1p_common_prs.csv`, `rq5_paired.csv`, `fault_injection_types.csv`,
   `p2_flip_T1p.csv`, `era_strata.csv`, `test_vs_source.csv`.
 - `results/audit_superseded/`: the manual-audit files, drawn from the defective T1; superseded, not evidence.
+- `results/review/` additions (2026-12-02, `scripts/15_review2_analyses.py`): `effect_concentration.csv`, `strata_crossfitted_T1p.csv`, `t1p_aliasing_strata.csv`, `missingness_by_repo_length.csv`, `t2_without_py2_era.csv`.
+- `results/audit_v2/`: redesigned content-audit sheet, prepared but not coded (see DEV-012).

@@ -1,0 +1,15 @@
+{
+ "rv2gptlenOR": "4.57",
+ "rv2gptlenp": "$<$0.001",
+ "rv2gptshort": "0.2",
+ "rv2gptlong": "8.3",
+ "rv2Nallqwencoder": "33.5",
+ "rv2Naddedqwencoder": "33.5",
+ "rv2Nallgptoss20b": "69.4",
+ "rv2Naddedgptoss20b": "71.3",
+ "rv2nctxfault": 9,
+ "rv2n8192": 31,
+ "rv2n8192valid": 0,
+ "rv2n8192length": 31,
+ "rv2auditn": 69
+}
