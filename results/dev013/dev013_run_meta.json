@@ -1,0 +1,16 @@
+{
+ "meta": {
+  "('0.40.4', '06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca')": 1460
+ },
+ "valid_new": {
+  "('orig', True)": 730,
+  "('T1p', True)": 729,
+  "('T1p', False)": 1
+ },
+ "valid_old_orig_t1p": {
+  "('orig', True)": 1088,
+  "('T1p', True)": 996,
+  "('orig', False)": 2,
+  "('T1p', False)": 4
+ }
+}

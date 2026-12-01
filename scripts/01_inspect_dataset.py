@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 def main():
-    dataset_path = Path(r"e:\research paper 5\SWRench\data\swr_datasets_d5c5.jsonl")
+    dataset_path = (Path(__file__).resolve().parent.parent / "SWRench" / "data" / "swr_datasets_d5c5.jsonl")
     if not dataset_path.exists():
         print(f"ERROR: Dataset not found at {dataset_path}")
         sys.exit(1)
@@ -67,7 +67,7 @@ def main():
     print(f"Processed {total_count} records: {clean_count} clean, {buggy_count} buggy.")
 
     # 1. Output docs/DATASET_SCHEMA.md
-    docs_path = Path(r"e:\research paper 5\docs\DATASET_SCHEMA.md")
+    docs_path = (Path(__file__).resolve().parent.parent / "docs" / "DATASET_SCHEMA.md")
     docs_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(docs_path, "w", encoding="utf-8") as f:
@@ -119,7 +119,7 @@ def main():
     print(f"Generated {docs_path}")
 
     # 2. Output config/schema_map.yaml
-    config_path = Path(r"e:\research paper 5\config\schema_map.yaml")
+    config_path = (Path(__file__).resolve().parent.parent / "config" / "schema_map.yaml")
     config_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(config_path, "w", encoding="utf-8") as f:

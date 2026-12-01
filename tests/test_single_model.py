@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -39,7 +40,7 @@ payload = {
     "options": {"temperature": 0, "seed": 101, "num_predict": 500}
 }
 
-r = httpx.post("http://10.11.3.181:11434/api/chat", json=payload, timeout=60.0)
+r = httpx.post(os.environ.get("OLLAMA_URL", "http://localhost:11434") + "/api/chat", json=payload, timeout=60.0)
 print("Status:", r.status_code)
 content = r.json()["message"]["content"]
 print("Content:", repr(content))

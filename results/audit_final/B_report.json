@@ -1,0 +1,53 @@
+{
+ "placeholders": [],
+ "duplicated_words": [
+  "and     and",
+  "and    and"
+ ],
+ "decimal_numbers_in_text_not_found_in_results": [
+  "1.62",
+  "45.3"
+ ],
+ "declarations_manuscript_vs_title_page_equal": {
+  "Funding": true,
+  "Competing": true,
+  "Ethics": true,
+  "Consent": true,
+  "CRediT": true
+ },
+ "title_in_title_page": true,
+ "author_in_all": true,
+ "email_orcid_in_all": true,
+ "zip_main_equals_paper_main": true,
+ "zip_files": 48,
+ "cover_letter_numbers": {
+  "15,460 mentioned": true,
+  "7--8 points": false,
+  "registered protocol": true
+ },
+ "abstract_words": 240,
+ "bib": {
+  "entries": 24,
+  "cited": 24,
+  "cited_not_in_bib": [],
+  "in_bib_not_cited": [],
+  "others_in_author_lists": 0
+ },
+ "claims": {
+  "n_selected": 200,
+  "n_repos": 9,
+  "sympy_share": 0.41,
+  "eligible_pool": "236",
+  "pilot_n": 30,
+  "posctrl_n": 50,
+  "overlap_main_pilot_pos": 0,
+  "lines_min_max_median": [
+   10,
+   349,
+   63
+  ],
+  "old_T1_changed": 138,
+  "old_T1_original_name_still_in_context_or_header": 81
+ },
+ "secret_pattern_hits": []
+}

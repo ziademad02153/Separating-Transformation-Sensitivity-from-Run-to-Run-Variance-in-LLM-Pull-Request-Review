@@ -1,3 +1,4 @@
+import os
 import httpx
 
 candidates = [
@@ -12,7 +13,7 @@ candidates = [
 for m in candidates:
     print(f"\nTesting {m}...")
     try:
-        r = httpx.post("http://10.11.3.181:11434/api/chat", json={
+        r = httpx.post(os.environ.get("OLLAMA_URL", "http://localhost:11434") + "/api/chat", json={
             "model": m,
             "messages": [{"role": "user", "content": "respond with {\"status\": \"ok\"}"}],
             "stream": False,

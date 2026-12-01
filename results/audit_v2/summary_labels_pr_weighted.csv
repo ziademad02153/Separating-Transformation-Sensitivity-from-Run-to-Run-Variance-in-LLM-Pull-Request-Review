@@ -1,0 +1,4 @@
+source,context_limited,misread,speculative_risk,true_in_diff
+T1p,0.167,0.278,0.5,0.056
+T3,0.0,0.154,0.846,0.0
+orig_control,0.222,0.222,0.444,0.111

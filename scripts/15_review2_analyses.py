@@ -1,5 +1,5 @@
 """
-15_review2_analyses.py — second round of post hoc analyses (DEV-012, addendum): per-cell concentration of the effect,
+15_review2_analyses.py — Supplementary post hoc robustness and concentration analyses (DEV-012, addendum): per-cell concentration of the effect,
 cross-fitted strata, aliasing strata, missingness by repository and diff length, T2 without Python-2-era PRs,
 fault-control sensitivity, context-limit runs, and preparation (not coding) of a redesigned content-audit sheet.
 Outputs: results/review/*.csv, results/audit_v2/*, paper/tables/rv2_*.tex, paper/numbers_review2.tex.
@@ -162,7 +162,7 @@ for m in MODELS:
         net_d = obs_a[k][1] - obs_c[k][1]
         be = np.array([a[0] - c_[0] for a, c_ in zip(ba[k], bc[k])])
         bd = np.array([a[1] - c_[1] for a, c_ in zip(ba[k], bc[k])])
-        n_app = int(np.mean([(SA[s] == {"approve": 0, "mixed": 1, "block": 2}[k]).sum() for s in range(SA.shape[0])]))
+        n_app = round(float(np.mean([(SA[s] == {"approve": 0, "mixed": 1, "block": 2}[k]).sum() for s in range(SA.shape[0])])), 1)
         cf_rows.append({"model": m, "stratum": k, "n_applied_avg": n_app, "E_applied": obs_a[k][0], "E_control": obs_c[k][0], "E_net": net_e,
                         "E_net_lo": np.nanpercentile(be, 2.5), "E_net_hi": np.nanpercentile(be, 97.5), "D_net": net_d,
                         "D_net_lo": np.nanpercentile(bd, 2.5), "D_net_hi": np.nanpercentile(bd, 97.5)})

@@ -175,6 +175,13 @@ def pct(x, d=1):
     return s.replace("-", "$-$")
 
 
+def pholm(p):
+    """Holm-adjusted p: a raw bootstrap p of zero (< 2e-4) gives an adjusted value below 8 x 2e-4 = 0.0016."""
+    if p == 0:
+        return "$<0.002$"
+    return pfmt(p)
+
+
 def pfmt(p):
     if p == 0:
         return r"$<2{\times}10^{-4}$"
@@ -229,7 +236,7 @@ def main_table_tex(t, caption_key=None, use_holm=True, use_class=True):
             r = r.iloc[0]
             mm = rf"\multirow{{4}}{{*}}{{{SHORT[m]}}}" if first else ""
             first = False
-            ph = pfmt(r.p_holm) if use_holm else "--"
+            ph = pholm(r.p_holm) if use_holm else "--"
             lines.append(
                 f"{mm} & {LABEL[c].replace(chr(39), chr(39))} & {int(r.n_prs)} & {pct(r.mean_B)} & {pct(r.mean_X)} & "
                 f"{pct(r.mean_E)} & [{pct(r.ci_low)}, {pct(r.ci_high)}] & {pfmt(r.p_raw)} & {ph}" + (f" & {CLS[r['class']]}" if use_class else "") + " \\\\")
@@ -361,7 +368,7 @@ def main():
             mm = rf"\multirow{{4}}{{*}}{{{SHORT[m_]}}}" if first else ""
             first = False
             prow.append(f"{mm} & {LABEL[c_]} & {int(r_.n_prs)} & {pct(r_.mean_B)} & {pct(r_.mean_X)} & {pct(r_.mean_E)} [{pct(r_.ci_low)}, {pct(r_.ci_high)}] & "
-                        f"{pfmt(r_.p_holm)} & {ph} & {CLS[r_['class']]} & {pct(i_.mean_E)} [{pct(i_.ci_low)}, {pct(i_.ci_high)}] \\\\")
+                        f"{pholm(r_.p_holm)} & {ph} & {CLS[r_['class']]} & {pct(i_.mean_E)} [{pct(i_.ci_low)}, {pct(i_.ci_high)}] \\\\")
         prow.append(r"\midrule" if m_ == list(MODELS)[0] else "")
     write_tex("tab_primary", "\n".join(prow))
     write_tex("tab_itt", main_table_tex(t_itt, use_class=False))
@@ -722,6 +729,21 @@ def main():
     loro.to_csv(OUT / "loro.csv", index=False)
     sdf = pd.DataFrame(sens)
     sdf.to_csv(OUT / "sensitivity.csv", index=False)
+    ver = sdf[sdf.analysis == "Fully verified variants only (audit)"]
+    prow2 = []
+    for m_ in MODELS:
+        first = True
+        for c_ in TR:
+            r_ = t_app[(t_app.model == m_) & (t_app.cond == c_)].iloc[0]
+            i_ = t_itt[(t_itt.model == m_) & (t_itt.cond == c_)].iloc[0]
+            v_ = ver[(ver.model == m_) & (ver.cond == c_)].iloc[0]
+            ph = pfmt(perm[(perm.model == m_) & (perm.cond == c_)].iloc[0].p_perm_E_holm) if perm is not None else "--"
+            mm = rf"\multirow{{4}}{{*}}{{{SHORT[m_]}}}" if first else ""
+            first = False
+            prow2.append(f"{mm} & {LABEL[c_]} & {int(r_.n_prs)} & {pct(r_.mean_B)} & {pct(r_.mean_X)} & {pct(r_.mean_E)} [{pct(r_.ci_low)}, {pct(r_.ci_high)}] & "
+                         f"{pholm(r_.p_holm)} & {ph} & {CLS[r_['class']]} & {pct(i_.mean_E)} [{pct(i_.ci_low)}, {pct(i_.ci_high)}] & {pct(v_.E)} [{pct(v_.lo)}, {pct(v_.hi)}] ({int(v_.n_prs)}) \\\\")
+        prow2.append(r"\midrule" if m_ == list(MODELS)[0] else "")
+    write_tex("tab_primary", "\n".join(prow2))
     srows = []
     for m in MODELS:
         for c in TR:
@@ -937,7 +959,9 @@ def main():
         name = "n" + "".join(spell.get(ch, ch) for ch in k)
         if isinstance(v, str):
             val = v
-        elif k.endswith("_ph") or k.endswith("_p"):
+        elif k.endswith("_ph"):
+            val = pholm(v)
+        elif k.endswith("_p"):
             val = pfmt(v)
         elif k.endswith("_or") or k.endswith("_b"):
             val = (f"{v:.2f}" if k.endswith("_or") else f"{v:+.3f}").replace("-", "$-$")

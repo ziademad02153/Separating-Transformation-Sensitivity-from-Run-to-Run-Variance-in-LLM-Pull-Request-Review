@@ -9,6 +9,7 @@ Implements PLAN.md Section 8.3, 8.6, 8.7, 8.8:
 """
 
 import json
+import os
 import re
 import time
 from typing import Any, Optional
@@ -19,7 +20,7 @@ from pathlib import Path
 from src.schema import validate_review_output
 
 class OllamaClient:
-    def __init__(self, base_url: str = "http://10.11.3.181:11434", timeout_s: float = 180.0, max_retries: int = 2):
+    def __init__(self, base_url: str = os.environ.get("OLLAMA_URL", "http://localhost:11434"), timeout_s: float = 180.0, max_retries: int = 2):
         self.base_url = base_url.rstrip("/")
         self.timeout_s = timeout_s
         self.max_retries = max_retries

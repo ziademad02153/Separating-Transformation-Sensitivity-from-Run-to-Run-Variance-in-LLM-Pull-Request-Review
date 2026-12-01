@@ -1,5 +1,5 @@
 """
-14_review_analyses.py — Additional, post hoc analyses answering the internal review of the manuscript (DEV-012).
+14_review_analyses.py — Additional, post hoc robustness and diagnostic analyses added before submission (DEV-012).
 
 Everything here is exploratory/robustness analysis on the existing runs; nothing in runs/ or in the pre-registered
 tables is modified.  Outputs: results/review/*.csv, paper/tables/rv_*.tex, paper/numbers_review.tex.
@@ -579,7 +579,7 @@ for m in MODELS:
 edf = pd.DataFrame(erows)
 edf.to_csv(OUT / "era_strata.csv", index=False)
 fp = edf[edf.cond.isna()] if "cond" in edf else edf
-write_tex("rv_era", [f"{SHORT[r.model]} & {r.era.replace('<=', '$\le$').replace('>=', '$\ge$')} & {r.n_prs} & {pct(r.FP_orig)} \\\\" for r in fp.itertuples()])
+write_tex("rv_era", [f"{SHORT[r.model]} & {r.era.replace('<=', '$\\le$').replace('>=', '$\\ge$')} & {r.n_prs} & {pct(r.FP_orig)} \\\\" for r in fp.itertuples()])
 for r in fp.itertuples():
     NUM[f"rvera{key(r.model)}{'old' if '<=' in r.era else 'new'}"] = r.FP_orig
     NUM[f"rvera{key(r.model)}{'old' if '<=' in r.era else 'new'}n"] = r.n_prs

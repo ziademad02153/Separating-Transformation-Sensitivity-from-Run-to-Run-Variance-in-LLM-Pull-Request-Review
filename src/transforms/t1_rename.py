@@ -11,7 +11,7 @@ from pathlib import Path
 BUILTIN_NAMES = set(dir(builtins)) | set(keyword.kwlist) | {"self", "cls"}
 
 def load_wordlist():
-    wl_path = Path(r"e:\research paper 5\config\transform_wordlist.txt")
+    wl_path = Path(__file__).resolve().parents[2] / "config" / "transform_wordlist.txt"
     if wl_path.exists():
         with open(wl_path, "r", encoding="utf-8") as f:
             words = [line.strip() for line in f if line.strip()]

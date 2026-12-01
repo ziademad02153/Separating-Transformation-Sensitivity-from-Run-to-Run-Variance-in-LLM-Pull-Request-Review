@@ -71,8 +71,8 @@ def evaluate_pr(item, min_lines=10, max_lines=400):
     return True, "Eligible", len(files_modified), total_lines, unified_diff
 
 def main():
-    dataset_path = Path(r"e:\research paper 5\SWRench\data\swr_datasets_d5c5.jsonl")
-    manifest_dir = Path(r"e:\research paper 5\data\manifest")
+    dataset_path = (Path(__file__).resolve().parent.parent / "SWRench" / "data" / "swr_datasets_d5c5.jsonl")
+    manifest_dir = (Path(__file__).resolve().parent.parent / "data" / "manifest")
     manifest_dir.mkdir(parents=True, exist_ok=True)
 
     clean_eligible = []
