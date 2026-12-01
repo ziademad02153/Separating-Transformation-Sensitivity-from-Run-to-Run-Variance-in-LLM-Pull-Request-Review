@@ -1,0 +1,14 @@
+{
+  "title": "Replication package for: Is It the Edit or Is It Noise? Separating Transformation Sensitivity from Run-to-Run Variance in LLM Pull-Request Review",
+  "upload_type": "software",
+  "description": "Protocol, deviations log, configurations, prompts, transformation and analysis scripts, per-call results and aggregated results for a study of how semantics-preserving transformations change the verdicts of two open-weight LLM pull-request reviewers (Qwen3-Coder 30B, gpt-oss 20B) beyond their own run-to-run noise floor, on 200 clean Python pull requests from SWR-Bench. Code: MIT licence; data and documents: CC BY 4.0 (see LICENSE-DATA.md).",
+  "creators": [
+    {
+      "name": "Allam, Ziad Emad",
+      "orcid": "0009-0008-4323-791X",
+      "affiliation": "Higher Institute for Computers, Information and Management Technology, Tanta, Egypt"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["LLM code review", "pull requests", "metamorphic testing", "semantics-preserving transformations", "non-determinism", "replication package"]
+}

@@ -61,3 +61,6 @@ Notes: `docs/CONFIG_NOTES.md` explains the frozen configuration and the `runs/` 
 `PLAN.md` itself is in Arabic. The original `scripts/13`-`15` need `data/variants/` and `data/src_cache/`, which are rebuilt by the scripts above and are not redistributed.
 
 Note: `tests/test_ollama_live.py`, `tests/test_single_model.py` and `tests/test_harness.py` call a running Ollama server with the study models (set `OLLAMA_URL`); all other tests run offline (`tests/test_t1_prime.py`, `tests/test_transforms.py`, `tests/test_analyze.py`).
+
+## Licence
+Code (`scripts/`, `src/`, `tests/`): MIT (`LICENSE`). Data, results and documents: CC BY 4.0 (`LICENSE-DATA.md`).
